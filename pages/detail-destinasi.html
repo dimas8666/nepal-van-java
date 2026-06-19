@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags (Title will be overwritten by JS router) -->
+    <title>Detail Destinasi - Nepal van Java</title>
+    <meta name="description" content="Informasi detail spot wisata, harga tiket masuk, jam operasional, dan lokasi wisata di Nepal van Java Dusun Butuh Kaliangkrik.">
+    <meta name="keywords" content="Wisata Nepal van Java, Gardu Pandang Sumbing, Kaliangkrik Magelang">
+    <meta name="author" content="Pemerintah Desa Wisata Dusun Butuh">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Navbar Section -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="/index.html" class="logo" aria-label="Nepal van Java Homepage">
+                <span class="logo-accent">Nepal</span> van Java
+            </a>
+
+            <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </button>
+
+            <nav class="primary-navigation" id="primary-navigation">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="/index.html" class="nav-link rolling-link">
+                            <span class="rolling-text-wrap">
+                                <span class="rolling-text-front">Beranda</span>
+                                <span class="rolling-text-back">Beranda</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link rolling-link dropdown-toggle active" role="button" aria-haspopup="true" aria-expanded="false">
+                            <span class="rolling-text-wrap">
+                                <span class="rolling-text-front">Destinasi</span>
+                                <span class="rolling-text-back">Destinasi</span>
+                            </span>
+                            <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="dropdown-item"><a href="/pages/destinasi.html#teras-nepal" class="dropdown-link">Teras Nepal</a></li>
+                            <li class="dropdown-item"><a href="/pages/destinasi.html#taman-depok" class="dropdown-link">Taman Depok</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/pages/umkm.html" class="nav-link rolling-link">
+                            <span class="rolling-text-wrap">
+                                <span class="rolling-text-front">UMKM</span>
+                                <span class="rolling-text-back">UMKM</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/pages/kontak.html" class="nav-link rolling-link nav-cta">
+                            <span class="rolling-text-wrap">
+                                <span class="rolling-text-front">Kontak</span>
+                                <span class="rolling-text-back">Kontak</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="detail-page-main">
+        <!-- Breadcrumbs Navigation -->
+        <div class="breadcrumbs-container">
+            <div class="container">
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+                    <a href="/index.html">Beranda</a>
+                    <span class="breadcrumb-separator">&rsaquo;</span>
+                    <a href="/pages/destinasi.html">Destinasi</a>
+                    <span class="breadcrumb-separator">&rsaquo;</span>
+                    <span id="active-breadcrumb" class="breadcrumb-current">Detail Spot</span>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Spot Detail Content Section -->
+        <section class="spot-detail-section">
+            <div class="container">
+                <div class="detail-grid">
+                    
+                    <!-- Left Column: Media & Description -->
+                    <div class="detail-left-col">
+                        <!-- Heading & Meta -->
+                        <div class="detail-header">
+                            <h1 id="detail-title" class="detail-main-title">Memuat...</h1>
+                            <p id="detail-subtitle" class="detail-sub-title">Menghubungkan data spot...</p>
+                            
+                            <div class="detail-meta-row">
+                                <div class="meta-item">
+                                    <span class="meta-icon">📍</span>
+                                    <span id="detail-location">Dusun Butuh, Kaliangkrik, Magelang</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-icon">💵</span>
+                                    <span id="detail-price">Rp 10.000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image Showcase -->
+                        <div class="detail-image-showcase">
+                            <div class="main-image-wrapper">
+                                <img id="detail-main-img" src="" alt="Detail Spot Wisata" class="main-show-img">
+                            </div>
+                            <!-- Thumbnail Gallery -->
+                            <div id="detail-gallery" class="thumbnail-gallery-grid">
+                                <!-- Dynamic thumbnails will load here -->
+                            </div>
+                        </div>
+
+                        <!-- Full Description -->
+                        <div class="detail-description-block">
+                            <h2 class="detail-block-title">Tentang Destinasi</h2>
+                            <p id="detail-desc" class="detail-description-text">
+                                Memuat narasi detail destinasi wisata...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Sidebar Info Box & Booking Call-to-action -->
+                    <aside class="detail-right-col">
+                        <div class="info-sidebar-card">
+                            <h3 class="sidebar-title">Informasi Kunjungan</h3>
+                            
+                            <ul class="sidebar-info-list">
+                                <li>
+                                    <h4 class="info-label">🕒 Jam Operasional</h4>
+                                    <p id="info-hours" class="info-val">Memuat...</p>
+                                </li>
+                                <li>
+                                    <h4 class="info-label">🎪 Fasilitas Spot</h4>
+                                    <p id="info-facilities" class="info-val">Memuat...</p>
+                                </li>
+                                <li>
+                                    <h4 class="info-label">🏃 Aktivitas Populer</h4>
+                                    <p id="info-activities" class="info-val">Memuat...</p>
+                                </li>
+                                <li>
+                                    <h4 class="info-label">💡 Tips Berkunjung</h4>
+                                    <p id="info-tips" class="info-val">Memuat...</p>
+                                </li>
+                            </ul>
+
+                            <button id="detail-booking-btn" class="btn btn-wa-booking btn-sidebar-cta">
+                                Tanya Admin & Pesan Tiket
+                            </button>
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <h3 class="footer-logo"><span class="logo-accent">Nepal</span> van Java</h3>
+                <p class="footer-desc">
+                    Destinasi wisata ikonik yang terletak di lereng Gunung Sumbing, Dusun Butuh, Kabupaten Magelang. Rasakan keindahan pemandangan alam dengan tatanan rumah bertumpuk ala Nepal.
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram Resmi Nepal van Java" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook Resmi Nepal van Java" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube Resmi Nepal van Java" class="social-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path>
+                            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col links-col">
+                <h4 class="footer-heading">Navigasi</h4>
+                <ul class="footer-links">
+                    <li><a href="/index.html" class="footer-link">Beranda</a></li>
+                    <li><a href="/pages/destinasi.html" class="footer-link">Destinasi Wisata</a></li>
+                    <li><a href="/pages/umkm.html" class="footer-link">UMKM Sayur & Buah</a></li>
+                    <li><a href="/pages/kontak.html" class="footer-link">Kontak & Hubungi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4 class="footer-heading">Hubungi Kami</h4>
+                <ul class="contact-info-list">
+                    <li class="contact-info-item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span class="contact-text">Dusun Butuh, Desa Temanggung, Kec. Kaliangkrik, Kab. Magelang, Jawa Tengah 56153</span>
+                    </li>
+                    <li class="contact-info-item">
+                        <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Nepal%20van%20Java" target="_blank" rel="noopener noreferrer" class="contact-wa-link" aria-label="Hubungi WhatsApp Admin">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <span class="contact-text">+62 812-3456-7890</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-col map-col">
+                <h4 class="footer-heading">Peta Lokasi</h4>
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.8827756041695!2d110.1309831!3d-7.400539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a8f3318d1844b%3A0xc3453b0dfb2f153a!2sNepal%20Van%20Java!5e0!3m2!1sid!2sid!4v1717900000000!5m2!1sid!2sid" 
+                        width="100%" 
+                        height="120" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Peta Google Maps Dusun Butuh - Nepal van Java">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-content">
+                <p class="copyright">&copy; 2026 Desa Wisata Nepal van Java. Hak Cipta Dilindungi.</p>
+                <p class="credits">Dusun Butuh Pariwisata & Pertanian</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Scripts -->
+    <script type="module" src="../assets/js/main.js"></script>
+    <script type="module" src="../assets/js/wa-handler.js"></script>
+    <!-- Page Router Script -->
+    <script type="module" src="../assets/js/detail-router.js"></script>
+</body>
+</html>

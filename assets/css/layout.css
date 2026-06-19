@@ -1,0 +1,712 @@
+/* ----------------------------------------------------
+   Website Profil Desa Wisata "Nepal van Java"
+   Layout Stylesheet (layout.css)
+   - Global Container
+   - Main Header & Navbar (Biru Tua-Putih)
+   - Dropdown Menu
+   - Responsive Mobile Navigation
+   - Main Footer (Biru Tua/Muda)
+   ---------------------------------------------------- */
+
+/* Container Setup */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+}
+
+/* ============================================
+   NAVBAR / HEADER — Premium Light Glassmorphism
+   ============================================ */
+#main-header {
+    position: fixed;
+    top: 0;
+    left: 0; 
+    right: 0;
+    width: 92%;
+    max-width: 1200px;
+    margin: 20px auto;
+    z-index: 1000;
+    padding: 12px 0;
+    border-radius: 20px;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Premium Shiny & Perfectly Transparent Glassmorphism */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0.15) 100%
+    );
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 
+        0 12px 32px 0 rgba(14, 47, 118, 0.06), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+}
+
+/* Scrolled State: adjust padding, margin and background opacity slightly */
+#main-header.header-scrolled {
+    padding: 8px 0;
+    margin: 10px auto;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(255, 255, 255, 0.22) 100%
+    );
+    box-shadow: 
+        0 16px 40px 0 rgba(14, 47, 118, 0.1), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #0E2F76;
+}
+
+/* Maintain .nav-adapt to slightly increase opacity when scrolling */
+#main-header.nav-adapt {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.25) 100%
+    );
+}
+
+/* Nav Container Layout */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo-accent {
+    color: inherit;
+    margin-right: 4px;
+}
+
+/* Navigation Menu */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0 16px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Rolling Text Animation on Hover */
+.rolling-link {
+    display: inline-block;
+    overflow: hidden;
+    text-decoration: none;
+    vertical-align: top;
+    position: relative;
+}
+
+.rolling-text-wrap {
+    display: block;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rolling-text-front {
+    display: block;
+    transition: opacity 0.4s ease;
+    color: inherit;
+}
+
+.rolling-text-back {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    text-align: inherit;
+    font-weight: 750;
+    color: inherit;
+}
+
+/* Default State (Hero Section - Unscrolled) */
+#main-header:not(.header-scrolled) .nav-link .rolling-text-front {
+    color: #FFFFFF;
+}
+
+#main-header:not(.header-scrolled) .nav-link .rolling-text-back {
+    color: #0E2F76;
+}
+
+#main-header:not(.header-scrolled) .nav-link:hover,
+#main-header:not(.header-scrolled) .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 12px rgba(14, 47, 118, 0.08);
+}
+
+/* Scrolled State */
+#main-header.header-scrolled .nav-link .rolling-text-front {
+    color: #0E2F76;
+}
+
+#main-header.header-scrolled .nav-link .rolling-text-back {
+    color: #FFFFFF;
+}
+
+#main-header.header-scrolled .nav-link:hover,
+#main-header.header-scrolled .nav-link.active {
+    background-color: #0E2F76;
+    box-shadow: 0 4px 12px rgba(14, 47, 118, 0.15);
+}
+
+/* Specific styling for navbar links to align with height 38px */
+.nav-link.rolling-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-link .rolling-text-wrap {
+    height: 38px;
+}
+
+.nav-link .rolling-text-front,
+.nav-link .rolling-text-back {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    line-height: 38px;
+}
+
+/* Hover Trigger (Efek Bergulir) */
+.rolling-link:hover .rolling-text-wrap,
+.rolling-link.active .rolling-text-wrap {
+    transform: translateY(-100%);
+}
+
+.rolling-link:hover .rolling-text-front,
+.rolling-link.active .rolling-text-front {
+    opacity: 0;
+}
+
+/* Dropdown Icon Rotation */
+.dropdown-icon {
+    transition: transform var(--transition-fast);
+}
+
+.dropdown:hover .dropdown-icon,
+.dropdown:focus-within .dropdown-icon {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu Styles (Desktop) - Penyempurnaan Premium */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 3px solid #0E2F76;
+    min-width: 200px;
+    box-shadow: var(--shadow-lg);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal);
+    list-style: none;
+    padding: var(--space-sm) 0;
+    z-index: 10;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(5px); /* Smooth slide up */
+}
+
+.dropdown-link {
+    display: block;
+    padding: var(--space-sm) var(--space-lg);
+    color: #0E2F76;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color var(--transition-fast), color var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.dropdown-link:hover,
+.dropdown-link:focus {
+    background-color: rgba(14, 47, 118, 0.05);
+    color: #0E2F76;
+    padding-left: calc(var(--space-lg) + 4px); /* Hover indent effect */
+}
+
+/* Right Header Items (Language & Mobile Toggle) */
+.header-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+/* Language Switcher */
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.lang-btn {
+    opacity: 0.5;
+    transition: opacity var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: transparent;
+    border: none;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+    opacity: 1;
+}
+
+.flag-icon-rect {
+    width: 24px;
+    height: 18px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.lang-text {
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* Call to Action Button in Nav */
+.nav-cta {
+    background-color: var(--bg-accent);
+    color: var(--text-primary);
+    padding: 0.6rem var(--space-lg);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    opacity: 1;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav-cta:hover,
+.nav-cta:focus {
+    background-color: var(--text-secondary);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(170, 192, 225, 0.3);
+}
+
+/* Mobile Toggle Hamburger Button */
+.mobile-nav-toggle {
+    display: none;
+    padding: var(--space-sm);
+    z-index: 1001;
+    outline: none;
+}
+
+.hamburger {
+    display: block;
+    position: relative;
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    transition: background-color var(--transition-fast);
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform var(--transition-fast), top var(--transition-fast);
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    top: 8px;
+}
+
+/* Hamburger active transformation */
+.mobile-nav-toggle[aria-expanded="true"] .hamburger {
+    background-color: transparent;
+}
+
+.mobile-nav-toggle[aria-expanded="true"] .hamburger::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.mobile-nav-toggle[aria-expanded="true"] .hamburger::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
+
+/* Responsive Mobile Navigation (Mobile First Layout overrides) */
+@media (max-width: 768px) {
+    .mobile-nav-toggle {
+        display: block;
+    }
+
+    .primary-navigation {
+        position: fixed;
+        inset: 0 0 0 30%; /* Slides from the right side, occupying 70% width */
+        background-color: var(--text-primary);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+        padding: min(20vh, 8rem) var(--space-lg) var(--space-xl);
+        transform: translateX(100%);
+        transition: transform var(--transition-normal);
+        z-index: 1000;
+    }
+
+    .primary-navigation[data-visible="true"] {
+        transform: translateX(0);
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-lg);
+    }
+
+    .nav-link {
+        font-size: 1.1rem;
+        width: 100%;
+        padding: var(--space-sm) 0;
+    }
+
+    /* Dropdown adjustment inside Mobile Drawer */
+    .dropdown-menu {
+        position: static;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        box-shadow: none;
+        border-top: none;
+        background-color: rgba(255, 255, 255, 0.05);
+        border-left: 2px solid var(--bg-accent);
+        border-radius: var(--radius-sm);
+        margin-top: var(--space-sm);
+        padding: var(--space-xs) 0;
+        display: none; /* Toggled using class with JavaScript */
+        min-width: 100%;
+    }
+    
+    .dropdown.active .dropdown-menu {
+        display: block;
+    }
+
+    .dropdown-link {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .nav-cta {
+        display: inline-block;
+        margin-top: var(--space-md);
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Mobile Drawer Link Color Overrides (Always White over Dark Background) */
+    #primary-navigation .nav-link .rolling-text-front {
+        color: #FFFFFF !important;
+    }
+    #primary-navigation .nav-link .rolling-text-back {
+        color: #0E2F76 !important;
+    }
+    #primary-navigation .nav-link:hover,
+    #primary-navigation .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    }
+}
+
+/* ============================================================
+   FOOTER — Pure Glassmorphism & Top Rounded
+   ============================================================ */
+.main-footer {
+    padding: 3rem 0 1.5rem 0;
+    
+    /* Premium Shiny & Transparent Glassmorphism - Matched with Header */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0.15) 100%
+    );
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 
+        0 -12px 32px 0 rgba(14, 47, 118, 0.06), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+    color: #0E2F76;
+    
+    /* Footer Shape & Border Refinement */
+    border-radius: 30px 30px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: none; 
+    position: relative;
+    z-index: 10;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Grid layout update */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1.5fr 1.5fr;
+    gap: 2rem;
+    padding-bottom: 1rem;
+}
+
+/* --- Kolom 1: Brand --- */
+.footer-logo {
+    display: inline-block;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #0E2F76;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.75rem;
+}
+
+.footer-logo-accent {
+    color: #0E2F76;
+    margin-right: 4px;
+}
+
+.footer-tagline {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #0E2F76;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    max-width: 280px;
+}
+
+/* --- Kolom 2 & 3: Heading --- */
+.footer-col-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0E2F76;
+    margin-bottom: 1.2rem;
+}
+
+/* --- Kolom 2: Tautan Cepat --- */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links.horizontal-links {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 400px;
+    gap: 10px 20px;
+    flex-direction: row;
+}
+
+.footer-link {
+    display: inline-flex;
+    align-items: center;
+    color: #0E2F76;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #0E2F76;
+    transform: translateY(-1px);
+}
+
+/* --- Kolom 3: Kontak --- */
+.footer-contact-horizontal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.footer-contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+}
+
+.footer-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0E2F76;
+}
+
+.footer-contact-icon {
+    flex-shrink: 0;
+    color: #0E2F76;
+}
+
+.footer-wa-link {
+    color: #4ADE80;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.footer-wa-link:hover {
+    color: #86EFAC;
+}
+
+/* Sosial Media */
+.footer-social-horizontal {
+    display: flex;
+    gap: 15px;
+    margin-top: 0.25rem;
+}
+
+.footer-social-horizontal .social-icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid #0E2F76;
+    color: #0E2F76;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-social-horizontal .social-icon-btn:hover {
+    background: #0E2F76;
+    color: #FFF;
+    transform: translateY(-3px);
+}
+
+/* --- Bottom Bar --- */
+.footer-bottom-bar {
+    border-top: 1px solid rgba(14, 47, 118, 0.15);
+    padding: 1rem 0 0 0;
+    text-align: center;
+}
+
+.footer-copyright {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0E2F76;
+    margin: 0;
+}
+
+/* ============================================================
+   FOOTER RESPONSIF
+   ============================================================ */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+
+    /* Brand di atas sendiri full width */
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-tagline {
+        max-width: 100%;
+    }
+
+    .footer-social {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-inner {
+        padding: 0 1.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .footer-brand {
+        grid-column: 1;
+    }
+
+    .footer-bottom-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+}
+

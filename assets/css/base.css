@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* ----------------------------------------------------
+   Website Profil Desa Wisata "Nepal van Java"
+   Base Stylesheet (base.css)
+   - Santorini Color Palette Variables
+   - Typography Settings
+   - CSS Reset
+   ---------------------------------------------------- */
+
+/* Google Fonts loaded via HTML <link> tags */
+
+:root {
+    /* Color Palette - Santorini Theme */
+    --bg-main: #F5FEFF;         /* Latar belakang bersih / langit */
+    --bg-accent: #AAC0E1;       /* Overlay lembut / area sekunder */
+    --text-primary: #0E2F76;    /* Teks judul/utama, warna latar belakang header */
+    --text-secondary: #FFFFFF;  /* Teks kontras pada latar belakang biru tua */
+    --color-cta: #0E2F76;       /* Warna tombol utama (Call to Action) */
+    
+    /* Additional Harmonious Accent Colors for Premium Feel */
+    --color-accent-light: #EBF8FF; /* Soft background tint for cards/sections */
+    --color-accent-dark: #071D4A;  /* Deep navy for footer, dark text or hover states */
+    --color-gold: #D4AF37;         /* Warm sun gold for ratings and highlights */
+    --color-gray: #5A7184;         /* Muted gray for readable body/description text */
+    
+    /* Typography Fonts */
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Spacing Tokens */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-xxl: 4rem;
+    
+    /* Design Tokens */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+    
+    /* Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Box Shadows */
+    --shadow-sm: 0 2px 8px rgba(14, 47, 118, 0.04);
+    --shadow-md: 0 8px 24px rgba(14, 47, 118, 0.08);
+    --shadow-lg: 0 16px 48px rgba(14, 47, 118, 0.12);
+}
+
+/* Modern CSS Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Base Document Configuration */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6, p, .judul-utama {
+    font-family: var(--font-primary);
+}
+
+h1, .judul-utama {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+p {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--text-primary);
+    margin-bottom: var(--space-md);
+}
+
+/* Link Reset & Base Behavior */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+/* Image Reset */
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Form Elements Reset */
+input, button, textarea, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}

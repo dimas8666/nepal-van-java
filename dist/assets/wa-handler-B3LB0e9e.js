@@ -1,0 +1,5 @@
+document.addEventListener("DOMContentLoaded",()=>{const s="628123456789",d="Halo Admin Nepal Van Java, saya ingin bertanya tentang informasi tiket masuk dan reservasi wisata...",c=document.getElementById("contact-form");c&&c.addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("form-name"),t=document.getElementById("form-subject"),a=document.getElementById("form-message"),o=n?n.value.trim():"",i=t?t.value.trim():"Informasi Wisata",m=a?a.value.trim():"";if(!o||!m){alert("Silakan isi nama dan pesan Anda terlebih dahulu.");return}const u=`*Pesan Pengunjung Nepal van Java*
+------------------------------------
+*Nama:* ${o}
+*Subjek:* ${i}
+*Pesan:* ${m}`,r=encodeURIComponent(u),l=`https://wa.me/${s}?text=${r}`;window.open(l,"_blank")}),document.querySelectorAll(".btn-wa-booking").forEach(e=>{e.addEventListener("click",n=>{n.preventDefault();const t=e.getAttribute("data-message")||d,a=encodeURIComponent(t),o=`https://wa.me/${s}?text=${a}`;window.open(o,"_blank")})})});
