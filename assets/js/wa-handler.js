@@ -8,7 +8,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // Configuration
-    const whatsappNumber = '628123456789'; // Admin Dummy WhatsApp number
+    const whatsappNumber = '6282323567878'; // Lilik Setiyawan - Admin WhatsApp
     const defaultBookingMsg = 'Halo Admin Nepal Van Java, saya ingin bertanya tentang informasi tiket masuk dan reservasi wisata...';
 
     // 1. Handle Contact Form Submission
