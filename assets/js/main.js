@@ -6,7 +6,45 @@
  * 1. Sticky Header Scroll Effect (padding-only, transparent stays transparent)
  * 2. Mobile Navigation Toggle
  * 3. Language Switcher (ID/EN) — Dictionary-based, no page reload
+ * 4. Image Extension Fallback — auto-retry jpg/jpeg/png/webp
  */
+
+/* ============================================================
+   0. IMAGE EXTENSION FALLBACK
+   Kalau <img src="...foto.jpg"> ternyata file aslinya .png/.webp
+   (atau sebaliknya), browser akan gagal menampilkan gambar.
+   Script ini otomatis mencoba ekstensi lain sebelum menyerah,
+   supaya tidak perlu rename file manual setiap upload foto baru.
+   ============================================================ */
+(function () {
+    const candidateExts = ['jpg', 'jpeg', 'png', 'webp'];
+
+    function tryNextExtension(img) {
+        const tried = (img.dataset.extTried || '').split(',').filter(Boolean);
+        const currentSrc = img.currentSrc || img.src;
+        const lastDot = currentSrc.lastIndexOf('.');
+        if (lastDot === -1) return;
+
+        const base = currentSrc.substring(0, lastDot);
+        const currentExt = currentSrc.substring(lastDot + 1).split(/[?#]/)[0].toLowerCase();
+        if (!tried.includes(currentExt)) tried.push(currentExt);
+
+        const nextExt = candidateExts.find(ext => !tried.includes(ext));
+        if (!nextExt) return; // semua ekstensi sudah dicoba, biarkan seperti biasa
+
+        tried.push(nextExt);
+        img.dataset.extTried = tried.join(',');
+        img.src = `${base}.${nextExt}`;
+    }
+
+    // Event 'error' tidak bubbling, jadi harus pasang di capture phase
+    document.addEventListener('error', function (e) {
+        const el = e.target;
+        if (el && el.tagName === 'IMG') {
+            tryNextExtension(el);
+        }
+    }, true);
+})();
 
 /* ============================================================
    1. STICKY HEADER — Hanya ubah padding, bukan warna background
