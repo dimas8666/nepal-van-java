@@ -16,7 +16,7 @@
 
     <!-- NAVBAR -->
     <header id="main-header">
-        <nav class="nav-container">
+        <nav class="nav-container" aria-label="Main navigation">
             <a href="/" class="logo"><span class="logo-accent">Nepal</span> van Java</a>
             <ul class="nav-menu" id="primary-navigation">
                 <li class="nav-item">
@@ -28,7 +28,7 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="/pages/profil.html" class="nav-link rolling-link active" data-lang-key="nav_profil">
+                    <a href="/pages/profil.html" class="nav-link rolling-link active" data-lang-key="nav_profil" aria-current="page">
                         <span class="rolling-text-wrap">
                             <span class="rolling-text-front">Profil</span>
                             <span class="rolling-text-back">Profil</span>
@@ -86,15 +86,25 @@
 
     <main>
         <!-- PAGE HERO -->
-        <section class="page-hero" style="background-image: url('../assets/images/profil-bg.jpg');">
-            <div class="page-hero-overlay"></div>
+        <section class="page-hero" style="background-image: url('../assets/images/profil-bg.jpg');" aria-labelledby="profil-hero-title" aria-label="Profil Nepal van Java">
+            <div class="page-hero-overlay" aria-hidden="true"></div>
             <div class="page-hero-content">
-                <h1 class="page-hero-title">Profil Nepal Van Java</h1>
-                <div class="breadcrumb-nav">
-                    <a href="/" class="breadcrumb-link" data-lang-key="nav_home">Beranda</a>
-                    <span class="breadcrumb-separator">»</span>
-                    <span class="breadcrumb-current" data-lang-key="nav_profil">Profil</span>
-                </div>
+                <span class="page-hero-tag">Profil Desa Wisata</span>
+                <h1 class="page-hero-title" id="profil-hero-title">Profil Nepal Van Java</h1>
+                <p class="page-hero-sub">Jejak sejarah, budaya, dan geografi Dusun Butuh membuka pengalaman wisata pegunungan yang autentik dan berkelas.</p>
+                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                    <ol class="breadcrumb-list">
+                        <li>
+                            <a href="/" class="breadcrumb-link" data-lang-key="nav_home">Beranda</a>
+                        </li>
+                        <li>
+                            <span class="breadcrumb-separator" aria-hidden="true">»</span>
+                        </li>
+                        <li>
+                            <span class="breadcrumb-current" data-lang-key="nav_profil" aria-current="page">Profil</span>
+                        </li>
+                    </ol>
+                </nav>
             </div>
         </section>
 
@@ -103,41 +113,41 @@
             <div class="container">
 
                 <!-- SEJARAH — Layout Asimetris (Teks Kiri, Gambar Kanan) -->
-                <div class="profil-row">
+                <article class="profil-row" aria-labelledby="history-heading">
                     <div class="profil-text-col animate-on-scroll">
                         <span class="section-badge">Sejarah</span>
-                        <h2>Dari Dusun Terpencil Menjadi Destinasi Dunia</h2>
+                        <h2 id="history-heading">Dari Dusun Terpencil Menjadi Destinasi Dunia</h2>
                         <p>Dusun Butuh adalah sebuah dusun kecil yang secara administratif masuk dalam wilayah Desa Temanggung, Kecamatan Kaliangkrik, Kabupaten Magelang, Provinsi Jawa Tengah. Terletak pada ketinggian sekitar 1.620 meter di atas permukaan laut (mdpl) di lereng barat Gunung Sumbing.</p>
                         <p>Popularitasnya meledak sekitar tahun 2019 ketika foto-foto pemukimannya yang bertumpuk dan berkabut menyebar luas di media sosial. Tatanan rumah warga yang padat dan bertingkat, diselimuti kabut gunung dengan latar Gunung Sumbing yang gagah, menciptakan visual yang sangat mirip dengan desa-desa di pegunungan Nepal — sehingga mendapatkan julukan <strong>"Nepal van Java"</strong>.</p>
                         <p>Sebelum viral, warga Dusun Butuh adalah petani tradisional yang mengandalkan hasil kebun sayuran dan kopi. Kini, pariwisata menjadi tulang punggung ekonomi baru mereka, dengan ratusan homestay yang dibuka dari rumah-rumah warga.</p>
                     </div>
-                    <div class="profil-image-col animate-on-scroll" style="transition-delay: 0.2s;">
-                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Dusun Butuh dari atas" class="profil-img">
+                    <figure class="profil-image-col animate-on-scroll" style="transition-delay: 0.2s;">
+                        <img src="../assets/images/Profil/sejarah.png" alt="Pemandangan Dusun Butuh dari atas" class="profil-img">
                         <div class="profil-img-badge">
                             <strong>1.620</strong>
                             <span>Meter di atas laut</span>
                         </div>
-                    </div>
-                </div>
+                    </figure>
+                </article>
 
                 <!-- BUDAYA — Terbalik (Gambar Kiri, Teks Kanan) -->
-                <div class="profil-row profil-row-reverse">
-                    <div class="profil-image-col animate-on-scroll">
-                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=800&auto=format&fit=crop" alt="Aktivitas warga Dusun Butuh" class="profil-img">
-                    </div>
+                <article class="profil-row profil-row-reverse" aria-labelledby="culture-heading">
+                    <figure class="profil-image-col animate-on-scroll">
+                        <img src="../assets/images/Profil/warga.png" alt="Aktivitas warga Dusun Butuh" class="profil-img">
+                    </figure>
                     <div class="profil-text-col animate-on-scroll" style="transition-delay: 0.2s;">
                         <span class="section-badge">Budaya & Masyarakat</span>
-                        <h2>Keramahan Warga Lereng Gunung</h2>
+                        <h2 id="culture-heading">Keramahan Warga Lereng Gunung</h2>
                         <p>Masyarakat Dusun Butuh adalah masyarakat Jawa yang memegang kuat nilai-nilai gotong royong dan keramahan. Kehidupan sosial mereka sangat erat, dengan ikatan komunitas yang kuat antar sesama petani dan warga desa.</p>
                         <p>Kearifan lokal mereka tercermin dalam cara mereka merawat alam: sistem pertanian terasering (sengkedan) yang menjaga lereng dari erosi, sambil menciptakan pemandangan sawah bertingkat yang indah. Ritual adat seperti bersih desa masih rutin dilaksanakan sebagai bentuk syukur atas hasil bumi yang melimpah.</p>
                         <p>Dengan berkembangnya pariwisata, warga Dusun Butuh berhasil bertransformasi menjadi tuan rumah yang hangat tanpa meninggalkan identitas budaya mereka. Wisatawan tidak hanya melihat pemandangan, tetapi juga merasakan kehangatan keluarga petani gunung yang sesungguhnya.</p>
                     </div>
-                </div>
+                </article>
 
                 <!-- GEOGRAFI -->
-                <div class="profil-geo-section animate-on-scroll">
+                <div class="profil-geo-section animate-on-scroll" aria-labelledby="geo-heading">
                     <span class="section-badge">Geografi</span>
-                    <h2>Letak & Kondisi Alam</h2>
+                    <h2 id="geo-heading">Letak & Kondisi Alam</h2>
                     <div class="geo-grid">
                         <div class="geo-card animate-on-scroll" style="transition-delay: 0.1s;">
                             <div class="geo-icon">
