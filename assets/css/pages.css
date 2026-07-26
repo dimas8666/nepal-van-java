@@ -1708,158 +1708,271 @@ body {
    HALAMAN PROFIL
    ============================================================ */
 .profil-section {
-    padding: 6rem 2rem;
-    max-width: 1200px;
+    padding: clamp(4.5rem, 7vw, 6.75rem) 1.25rem 6rem;
+    max-width: 1240px;
     margin: 0 auto;
 }
 
 .profil-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    /* Gap: 2.5rem */
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
     align-items: center;
-    margin-bottom: 6rem;
+    margin-bottom: clamp(4rem, 6vw, 6rem);
+    padding: 0.25rem 0;
 }
 
 .profil-row-reverse {
     direction: rtl;
-    /* flip order visually */
 }
 
-.profil-row-reverse>* {
+.profil-row-reverse > * {
     direction: ltr;
-    /* reset text direction */
+}
+
+.profil-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 580px;
+}
+
+.profil-section .section-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(11, 77, 187, 0.08);
+    color: var(--color-primary, #0B4DBB);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
 }
 
 .profil-text-col h2 {
     font-family: var(--font-primary);
-    font-size: clamp(2rem, 4vw, 3rem);
-    /* Strict H2 */
+    font-size: clamp(2rem, 4vw, 2.95rem);
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    /* Judul ke teks: 1.5rem */
-    line-height: 1.2;
+    margin: 0;
+    line-height: 1.18;
     letter-spacing: -0.02em;
+    color: var(--color-deep, #072A5E);
 }
 
 .profil-text-col p {
     font-family: var(--font-primary);
-    font-size: 1.125rem;
-    /* p size */
+    font-size: 1.03rem;
     color: var(--text-primary);
-    line-height: 1.7;
-    margin-bottom: 1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.profil-text-col p strong {
+    color: var(--color-primary, #0B4DBB);
 }
 
 .profil-image-col {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.profil-image-frame {
+    position: relative;
+    padding: 0.8rem;
+    border-radius: 22px;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(231, 242, 255, 0.7));
+    border: 1px solid rgba(7, 42, 94, 0.07);
+    box-shadow: 0 24px 60px rgba(7, 42, 94, 0.12);
 }
 
 .profil-img {
     width: 100%;
-    height: 420px;
+    height: 430px;
     object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 20px 40px rgba(14, 47, 118, 0.08);
-    transform: scale(1.08);
-    /* Initial zoomed-in state */
-    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    object-position: center;
+    border-radius: 16px;
+    display: block;
+    transform: scale(1.06);
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+    filter: saturate(1.02);
 }
 
 .animate-on-scroll.is-visible .profil-img {
     transform: scale(1);
-    /* Zoom out smoothly on reveal */
+}
+
+.profil-image-col:hover .profil-img {
+    transform: scale(1.03);
+    filter: saturate(1.08);
+}
+
+.profil-image-caption {
+    font-size: 0.95rem;
+    color: var(--color-gray, #475569);
+    line-height: 1.65;
+    padding: 0 0.25rem;
 }
 
 .profil-img-badge {
     position: absolute;
-    bottom: -20px;
-    right: -20px;
-    background-color: var(--text-primary);
+    bottom: 1.2rem;
+    right: 1.2rem;
+    background: rgba(7, 42, 94, 0.94);
     color: #fff;
-    padding: 1.2rem 1.8rem;
-    border-radius: 12px;
+    padding: 1rem 1.35rem;
+    border-radius: 14px;
     text-align: center;
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 16px 36px rgba(7, 42, 94, 0.2);
+    backdrop-filter: blur(8px);
 }
 
 .profil-img-badge strong {
     display: block;
-    font-size: 2rem;
+    font-size: 1.8rem;
     font-weight: 800;
     color: var(--bg-accent);
     line-height: 1;
 }
 
 .profil-img-badge span {
+    display: block;
+    margin-top: 0.35rem;
     font-size: 0.75rem;
-    opacity: 0.8;
+    opacity: 0.86;
+}
+
+.profil-section a:focus-visible,
+.breadcrumb-link:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.45);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
 /* Geografi Grid */
 .profil-geo-section {
-    border-top: 1px solid rgba(14, 47, 118, 0.1);
-    padding-top: 4rem;
+    border-top: 1px solid rgba(14, 47, 118, 0.12);
+    padding-top: 3.25rem;
+    margin-top: 0.75rem;
 }
 
 .profil-geo-section h2 {
     font-family: var(--font-primary);
-    font-size: clamp(2rem, 4vw, 3rem);
-    /* Strict H2 */
+    font-size: clamp(2rem, 4vw, 2.95rem);
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    /* Judul ke grid: 1.5rem */
-    line-height: 1.2;
+    margin-bottom: 1.75rem;
+    line-height: 1.18;
     letter-spacing: -0.02em;
+    color: var(--color-deep, #072A5E);
 }
 
 .geo-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem;
-    /* Gap: 2.5rem */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
 }
 
 .geo-card {
     background: #fff;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    padding: 1.6rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
     text-align: left;
-    /* Wajib rata kiri */
-    border: 1px solid rgba(14, 47, 118, 0.05);
+    border: 1px solid rgba(14, 47, 118, 0.06);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .geo-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 35px rgba(14, 47, 118, 0.1);
-    border-color: rgba(14, 47, 118, 0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(14, 47, 118, 0.1);
+    border-color: rgba(14, 47, 118, 0.12);
 }
 
 .geo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
     margin-bottom: 1rem;
+    border-radius: 50%;
+    background: rgba(11, 77, 187, 0.08);
+    color: var(--color-primary, #0B4DBB);
 }
 
 .geo-card h3 {
     font-family: var(--font-primary);
-    font-size: 1.5rem;
-    /* Strict H3 */
-    font-weight: 600;
-    margin-bottom: 1rem;
-    /* Judul ke teks: 1rem */
-    line-height: 1.4;
-    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+    color: var(--color-deep, #072A5E);
 }
 
 .geo-card p {
     font-family: var(--font-primary);
-    font-size: 1.125rem;
-    /* p size */
+    font-size: 1rem;
     color: var(--text-primary);
     line-height: 1.7;
     margin: 0;
+}
+
+@media (max-width: 992px) {
+    .profil-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .profil-row-reverse {
+        direction: ltr;
+    }
+
+    .profil-text-col {
+        max-width: none;
+    }
+
+    .geo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .profil-section {
+        padding: 4rem 1rem 5rem;
+    }
+
+    .profil-row {
+        margin-bottom: 3.5rem;
+    }
+
+    .profil-image-frame {
+        padding: 0.6rem;
+    }
+
+    .profil-img {
+        height: 320px;
+    }
+
+    .profil-img-badge {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        width: fit-content;
+        margin-top: 0.5rem;
+    }
+
+    .geo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .geo-card {
+        padding: 1.35rem;
+    }
 }
 
 /* ============================================================
