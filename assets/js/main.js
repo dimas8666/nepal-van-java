@@ -63,25 +63,122 @@ if (header) {
 }
 
 /* ============================================================
-   2. MOBILE NAVIGATION TOGGLE
+   2. MOBILE NAVIGATION — Side Drawer
    ============================================================ */
 document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.getElementById('mobile-nav-toggle');
     const navMenu = document.getElementById('primary-navigation');
 
     if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener('click', () => {
-            const isOpen = navMenu.classList.toggle('nav-open');
-            mobileToggle.setAttribute('aria-expanded', isOpen);
-        });
+        // --- Create overlay ---
+        const overlay = document.createElement('div');
+        overlay.className = 'drawer-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(overlay);
 
-        // Tutup menu jika klik di luar
-        document.addEventListener('click', (e) => {
-            if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
-                navMenu.classList.remove('nav-open');
-                mobileToggle.setAttribute('aria-expanded', 'false');
+        // --- Create drawer close button ---
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'drawer-close-btn';
+        closeBtn.setAttribute('aria-label', 'Tutup menu navigasi');
+        closeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+        navMenu.prepend(closeBtn);
+
+        // --- Create drawer logo ---
+        const drawerLogo = document.createElement('a');
+        drawerLogo.className = 'drawer-logo';
+        drawerLogo.href = '/';
+        drawerLogo.setAttribute('aria-label', 'Nepal van Java Homepage');
+        drawerLogo.innerHTML = '<span class="logo-accent">Nepal</span> van Java';
+        navMenu.insertBefore(drawerLogo, navMenu.children[1]);
+
+        // --- Create drawer lang switcher ---
+        const drawerLang = document.createElement('div');
+        drawerLang.className = 'drawer-lang-switcher';
+        drawerLang.innerHTML = `
+            <a href="#" class="lang-btn" id="drawer-lang-en" title="English" aria-label="Switch to English">
+                <img src="https://flagcdn.com/24x18/us.png" alt="English" class="flag-icon-rect" width="24" height="18">
+                <span>English</span>
+            </a>
+            <a href="#" class="lang-btn active" id="drawer-lang-id" title="Indonesia" aria-label="Switch to Indonesian">
+                <img src="https://flagcdn.com/24x18/id.png" alt="Indonesia" class="flag-icon-rect" width="24" height="18">
+                <span>Indonesia</span>
+            </a>
+        `;
+        navMenu.appendChild(drawerLang);
+
+        // --- Set ARIA attributes ---
+        mobileToggle.setAttribute('aria-controls', 'primary-navigation');
+        navMenu.setAttribute('aria-label', 'Menu navigasi utama');
+
+        // --- Open drawer ---
+        function openDrawer() {
+            navMenu.classList.add('nav-open');
+            overlay.classList.add('active');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+            // Focus close button for accessibility
+            setTimeout(() => closeBtn.focus(), 100);
+        }
+
+        // --- Close drawer ---
+        function closeDrawer() {
+            navMenu.classList.remove('nav-open');
+            overlay.classList.remove('active');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+            mobileToggle.focus();
+        }
+
+        // --- Event Listeners ---
+        mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (navMenu.classList.contains('nav-open')) {
+                closeDrawer();
+            } else {
+                openDrawer();
             }
         });
+
+        closeBtn.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer);
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('nav-open')) {
+                closeDrawer();
+            }
+        });
+
+        // Close drawer when a nav link is clicked (navigation)
+        navMenu.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                closeDrawer();
+            });
+        });
+
+        // Sync drawer lang buttons with main lang buttons
+        const drawerLangEn = document.getElementById('drawer-lang-en');
+        const drawerLangId = document.getElementById('drawer-lang-id');
+        if (drawerLangEn) {
+            drawerLangEn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const mainBtn = document.getElementById('lang-en');
+                if (mainBtn) mainBtn.click();
+                // Update active state
+                drawerLangEn.classList.add('active');
+                if (drawerLangId) drawerLangId.classList.remove('active');
+            });
+        }
+        if (drawerLangId) {
+            drawerLangId.addEventListener('click', (e) => {
+                e.preventDefault();
+                const mainBtn = document.getElementById('lang-id');
+                if (mainBtn) mainBtn.click();
+                // Update active state
+                drawerLangId.classList.add('active');
+                if (drawerLangEn) drawerLangEn.classList.remove('active');
+            });
+        }
     }
 
     /* ============================================================
@@ -116,8 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
             bento_title: 'Jelajahi Sudut Dusun',
             bento_dest1_title: 'Silancur Highland',
             bento_dest1_desc: 'Hamparan padang rumput hijau di lereng Sumbing dengan panorama gunung dan langit biru yang memukau.',
-            bento_dest2_title: 'Lembah Sumbing',
-            bento_dest2_desc: 'Perkebunan sayur hijau berundak asri yang memanjakan mata.',
+            bento_dest2_title: 'Mangli Skyview',
+            bento_dest2_desc: 'Gardu pandang di atas awan dengan pemandangan Gunung Sumbing, Sindoro, dan lautan kabut pagi.',
             bento_dest3_title: 'Teras Nepal',
             bento_dest3_desc: 'Sudut pandang terbaik menikmati lanskap rumah bertumpuk Dusun Butuh.',
             dest_link: 'Lihat Detail',
@@ -166,8 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
             bento_title: 'Explore the Village Corners',
             bento_dest1_title: 'Silancur Highland',
             bento_dest1_desc: 'Lush green meadows on the slopes of Sumbing with stunning mountain and blue sky panoramas.',
-            bento_dest2_title: 'Sumbing Valley',
-            bento_dest2_desc: 'Beautiful lush terraced vegetable plantations that soothe the eyes.',
+            bento_dest2_title: 'Mangli Skyview',
+            bento_dest2_desc: 'A sky-high viewpoint above the clouds with views of Mount Sumbing, Sindoro, and morning mist.',
             bento_dest3_title: 'Nepal Terrace',
             bento_dest3_desc: 'The best vantage point to enjoy the stacked house landscape of Dusun Butuh.',
             dest_link: 'View Details',

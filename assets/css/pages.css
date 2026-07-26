@@ -104,7 +104,7 @@ body {
    2. STICKY STORY SECTION
    ==================================================== */
 .sticky-story-section {
-    padding: 10rem 2rem;
+    padding: 7rem 2rem;
     background-color: var(--bg-main, #EAF3FF);
     position: relative;
     z-index: 2;
@@ -112,42 +112,52 @@ body {
 
 .story-grid {
     display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 4.5rem;
-    max-width: 1200px;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 3rem;
+    max-width: 1100px;
     margin: 0 auto;
-    align-items: start;
+    align-items: center;
+    /* Card container - halus dan modern */
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(11, 77, 187, 0.08);
+    border-radius: 20px;
+    padding: 3.5rem;
+    box-shadow: 0 8px 32px rgba(7, 42, 94, 0.04), 0 2px 8px rgba(7, 42, 94, 0.02);
 }
 
 .story-text-col {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
     text-align: left;
 }
 
 .story-tagline {
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 3px;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 3.5px;
     text-transform: uppercase;
     color: var(--color-primary, #0B4DBB);
+    margin-bottom: 0.25rem;
 }
 
 .story-title {
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
     font-weight: 800;
     color: var(--color-deep, #072A5E);
-    line-height: 1.1;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
     margin-bottom: 0.5rem;
 }
 
 .story-p {
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    color: var(--color-gray, #475569);
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-primary, #1E293B);
     opacity: 1;
     margin: 0;
+    max-width: 540px;
+    font-weight: 450;
 }
 
 .story-image-col {
@@ -157,15 +167,21 @@ body {
 .sticky-image-wrapper {
     position: sticky;
     top: 120px;
-    border-radius: 14px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 6px solid #ffffff;
-    box-shadow: 0 24px 48px rgba(7, 42, 94, 0.1), 0 8px 16px rgba(7, 42, 94, 0.06);
+    border: 4px solid #ffffff;
+    box-shadow: 0 16px 40px rgba(7, 42, 94, 0.1), 0 4px 12px rgba(7, 42, 94, 0.05);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.sticky-image-wrapper:hover {
+    box-shadow: 0 20px 48px rgba(7, 42, 94, 0.14), 0 6px 16px rgba(7, 42, 94, 0.07);
+    transform: translateY(-3px);
 }
 
 .story-portrait-img {
     width: 100%;
-    height: 550px;
+    height: 420px;
     object-fit: cover;
     display: block;
 }
@@ -174,7 +190,7 @@ body {
    3. FLOATING BENTO SECTION
    ==================================================== */
 .floating-bento-section {
-    padding: 10rem 2rem;
+    padding: 7rem 2rem;
     background-color: #FFFFFF;
     position: relative;
     z-index: 2;
@@ -182,23 +198,25 @@ body {
 
 .bento-header {
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: 3.5rem;
 }
 
 .bento-tagline {
-    font-size: 0.8rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 3.5px;
     text-transform: uppercase;
     color: var(--color-primary, #0B4DBB);
     display: block;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.6rem;
 }
 
 .bento-section-title {
-    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
     font-weight: 800;
     color: var(--color-deep, #072A5E);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
 .bento-grid {
@@ -347,7 +365,7 @@ body {
    ==================================================== */
 .impact-cta-section {
     position: relative;
-    padding: 10rem 2rem;
+    padding: 7rem 2rem;
     background: linear-gradient(135deg, #072A5E 0%, #063B8C 40%, #0B4DBB 100%);
     color: #ffffff;
     overflow: hidden;
@@ -390,7 +408,7 @@ body {
 }
 
 .impact-stat-number {
-    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 800;
     color: #ffffff;
     line-height: 1;
@@ -399,7 +417,7 @@ body {
 }
 
 .impact-stat-label {
-    font-size: 0.82rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -416,18 +434,18 @@ body {
 }
 
 .impact-cta-title {
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
     font-weight: 800;
     color: #ffffff;
     line-height: 1.2;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.02em;
 }
 
 .impact-cta-desc {
-    font-size: 1.0625rem;
-    line-height: 1.8;
+    font-size: 0.975rem;
+    line-height: 1.85;
     color: rgba(255, 255, 255, 0.75);
-    max-width: 560px;
+    max-width: 520px;
 }
 
 .btn-glow-cta {
@@ -516,22 +534,27 @@ body {
 @media (max-width: 992px) {
     .story-grid {
         grid-template-columns: 1fr;
-        gap: 3.5rem;
+        gap: 2.5rem;
+        padding: 2.5rem;
     }
 
     .story-portrait-img {
-        height: 400px;
+        height: 360px;
     }
 
     .sticky-image-wrapper {
         position: static;
-        max-width: 600px;
+        max-width: 100%;
         margin: 0 auto;
     }
 
     .story-image-col {
         order: -1;
         /* Gambar di atas, teks di bawah */
+    }
+
+    .story-p {
+        max-width: 100%;
     }
 
     .bento-grid {
@@ -559,7 +582,26 @@ body {
     .sticky-story-section,
     .floating-bento-section,
     .impact-cta-section {
-        padding: 6rem 1.5rem;
+        padding: 4rem 1.25rem;
+    }
+
+    .story-grid {
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+        border-radius: 16px;
+    }
+
+    .story-title {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .story-p {
+        font-size: 0.925rem;
+        line-height: 1.75;
+    }
+
+    .story-portrait-img {
+        height: 280px;
     }
 
     .bento-grid {
@@ -2794,4 +2836,424 @@ body.home-page .impact-cta-content.is-visible .btn-glow-cta {
 body.home-page {
     background-color: var(--bg-main, #EAF3FF);
     color: var(--text-primary, #1E293B);
+}
+
+
+/* ============================================================
+   GLOBAL RESPONSIVE — TABLET (768px – 1024px)
+   Applies to ALL subpages without changing Desktop styles.
+   ============================================================ */
+@media (max-width: 1024px) {
+
+    /* --- Page Hero (all subpages) --- */
+    .page-hero {
+        min-height: 60vh;
+        padding: 120px 1.5rem 3rem;
+    }
+
+    .page-hero-title {
+        font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    /* --- Profil Page --- */
+    .profil-section {
+        padding: 4rem 1.5rem;
+    }
+
+    .profil-row {
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .profil-img {
+        height: 340px;
+    }
+
+    .profil-img-badge {
+        bottom: -12px;
+        right: -12px;
+        padding: 1rem 1.4rem;
+    }
+
+    .profil-img-badge strong {
+        font-size: 1.6rem;
+    }
+
+    .geo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    /* --- Destinasi Page --- */
+    .destinasi-grid {
+        gap: 2rem;
+    }
+
+    /* --- Kuliner Page --- */
+    .kuliner-img {
+        height: 380px;
+    }
+
+    /* --- Homestay Page --- */
+    .homestay-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    /* --- Galeri Page --- */
+    .galeri-masonry {
+        columns: 2;
+        column-gap: 1.25rem;
+    }
+
+    /* --- Kontak Page --- */
+    .kontak-layout {
+        gap: 2rem;
+    }
+
+    /* --- Detail Destinasi --- */
+    .detail-sub-title {
+        margin-bottom: 2rem;
+    }
+}
+
+/* ============================================================
+   GLOBAL RESPONSIVE — MOBILE (max 767px)
+   Single-column layouts, adjusted spacing, readable text.
+   ============================================================ */
+@media (max-width: 767px) {
+
+    /* --- Page Hero (all subpages) --- */
+    .page-hero {
+        min-height: 50vh;
+        padding: 100px 1.25rem 2.5rem;
+        background-attachment: scroll; /* Fix parallax on mobile */
+    }
+
+    .page-hero-title {
+        font-size: clamp(1.6rem, 7vw, 2.5rem);
+    }
+
+    .page-hero-sub {
+        font-size: 0.95rem;
+    }
+
+    .breadcrumb-nav {
+        font-size: 0.8rem;
+        padding: 0.4rem 1rem;
+    }
+
+    /* --- Profil Page --- */
+    .profil-section {
+        padding: 3rem 1.25rem;
+    }
+
+    .profil-row {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 3.5rem;
+    }
+
+    .profil-row-reverse {
+        direction: ltr;
+    }
+
+    .profil-img {
+        height: 260px;
+        transform: scale(1);
+    }
+
+    .profil-img-badge {
+        bottom: -10px;
+        right: 10px;
+        padding: 0.8rem 1.2rem;
+    }
+
+    .profil-img-badge strong {
+        font-size: 1.4rem;
+    }
+
+    .profil-text-col h2 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .profil-text-col p {
+        font-size: 1rem;
+    }
+
+    .profil-geo-section {
+        padding-top: 3rem;
+    }
+
+    .geo-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .geo-card {
+        padding: 1.5rem;
+    }
+
+    /* --- Destinasi Page --- */
+    .destinasi-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .dest-img {
+        height: 200px;
+    }
+
+    .dest-info {
+        padding: 1.5rem;
+    }
+
+    .dest-name {
+        font-size: 1.25rem;
+    }
+
+    .btn-dest-cta {
+        width: 100%;
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+    /* --- Kuliner Page --- */
+    .kuliner-item {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .kuliner-item-reverse {
+        direction: ltr;
+    }
+
+    .kuliner-img {
+        height: 280px;
+    }
+
+    .kuliner-text-col h2 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .kopi-profil {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .kuliner-divider {
+        margin: 2.5rem 0;
+    }
+
+    /* --- Homestay Page --- */
+    .homestay-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .hs-img {
+        height: 180px;
+    }
+
+    .hs-info {
+        padding: 1.25rem;
+    }
+
+    .hs-name {
+        font-size: 1.25rem;
+    }
+
+    .homestay-info-box {
+        padding: 1.5rem;
+    }
+
+    /* --- Galeri Page --- */
+    .galeri-masonry {
+        columns: 1;
+        column-gap: 0;
+    }
+
+    .galeri-item {
+        margin-bottom: 1.25rem;
+    }
+
+    .galeri-item-tall img {
+        height: 260px;
+    }
+
+    /* --- Kontak Page --- */
+    .kontak-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .kontak-form-col h2 {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+    .kontak-info-card {
+        padding: 1.5rem;
+    }
+
+    .kontak-map-wrapper iframe {
+        height: 250px;
+    }
+
+    .form-input {
+        padding: 0.7rem 1rem;
+    }
+
+    .btn-submit-wa {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    /* --- Detail Destinasi Page --- */
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .info-sidebar-card {
+        position: static;
+        padding: 1.5rem;
+    }
+
+    .main-image-wrapper {
+        height: 220px;
+    }
+
+    .detail-main-title {
+        font-size: clamp(1.6rem, 6vw, 2.5rem);
+    }
+
+    .detail-meta-row {
+        gap: 0.5rem;
+    }
+
+    .meta-item {
+        font-size: 0.85rem;
+        padding: 0.3rem 0.75rem;
+    }
+
+    .thumbnail-gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+    }
+
+    .gallery-thumb {
+        height: 60px;
+    }
+
+    /* --- UMKM Page --- */
+    .umkm-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .umkm-card {
+        flex-direction: column;
+    }
+
+    .umkm-img-wrapper {
+        width: 100%;
+        height: 200px;
+    }
+
+    .umkm-info {
+        padding: 1.25rem;
+    }
+
+    /* --- Global Section Spacing --- */
+    .section-padding {
+        padding: 3.5rem 0;
+    }
+
+    .section-header-center h2 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    /* --- Buttons on Mobile — Full Width where appropriate --- */
+    .btn-primary,
+    .btn-sidebar-cta {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* --- Page Banner (legacy) --- */
+    .page-banner {
+        padding: 3rem 1.25rem;
+    }
+
+    .banner-title {
+        font-size: clamp(1.8rem, 6vw, 2.5rem);
+    }
+
+    /* --- Contact Grid (old style) --- */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .contact-form {
+        padding: 1.5rem;
+    }
+}
+
+/* ============================================================
+   GLOBAL RESPONSIVE — SMALL MOBILE (max 430px)
+   Extra adjustments for narrowest screens.
+   ============================================================ */
+@media (max-width: 430px) {
+
+    .page-hero {
+        min-height: 45vh;
+        padding: 90px 1rem 2rem;
+    }
+
+    .page-hero-title {
+        font-size: clamp(1.4rem, 8vw, 2rem);
+    }
+
+    .profil-img {
+        height: 220px;
+    }
+
+    .dest-img {
+        height: 180px;
+    }
+
+    .kuliner-img {
+        height: 220px;
+    }
+
+    .hs-img {
+        height: 160px;
+    }
+
+    .galeri-item-tall img {
+        height: 200px;
+    }
+
+    .homestay-info-box {
+        padding: 1.25rem 1rem;
+    }
+
+    .geo-card {
+        padding: 1.25rem;
+    }
+
+    /* Hero CTA on very small screens */
+    .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .btn-hero-primary,
+    .btn-hero-secondary {
+        text-align: center;
+        width: 100%;
+    }
 }
