@@ -70,6 +70,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const navMenu = document.getElementById('primary-navigation');
 
     if (mobileToggle && navMenu) {
+        // --- Move nav to body only on tablet/mobile for proper fixed positioning ---
+        // The #primary-navigation is inside #main-header which has 
+        // backdrop-filter creating stacking context issues.
+        const isMobileOrTablet = () => window.innerWidth <= 1024;
+        let navMovedToBody = false;
+        const originalParent = navMenu.parentElement;
+        const originalNextSibling = navMenu.nextElementSibling;
+
+        function moveNavToBody() {
+            if (isMobileOrTablet() && !navMovedToBody) {
+                document.body.appendChild(navMenu);
+                navMovedToBody = true;
+            } else if (!isMobileOrTablet() && navMovedToBody) {
+                // Move back to header for desktop
+                if (originalNextSibling) {
+                    originalParent.insertBefore(navMenu, originalNextSibling);
+                } else {
+                    originalParent.appendChild(navMenu);
+                }
+                navMovedToBody = false;
+                // Reset drawer state
+                navMenu.classList.remove('nav-open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        moveNavToBody();
+        window.addEventListener('resize', moveNavToBody);
+
         // --- Create overlay ---
         const overlay = document.createElement('div');
         overlay.className = 'drawer-overlay';

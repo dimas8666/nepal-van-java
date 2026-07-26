@@ -438,18 +438,10 @@
         visibility: visible;
     }
 
-    /* Drawer Header */
-    #primary-navigation::before {
-        content: '';
-        display: block;
-        flex-shrink: 0;
-        height: 70px;
-    }
-
     /* Nav items inside drawer */
     .nav-item {
         width: 100%;
-        border-bottom: 1px solid rgba(7, 42, 94, 0.05);
+        border-bottom: 1px solid rgba(7, 42, 94, 0.06);
     }
 
     .nav-item:last-child {
