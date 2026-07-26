@@ -1749,159 +1749,305 @@ body {
 /* ============================================================
    HALAMAN PROFIL
    ============================================================ */
-.profil-section {
-    padding: 6rem 2rem;
-    max-width: 1200px;
+.profile-page .page-hero {
+    min-height: 80vh;
+    padding: 140px 0 4rem;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.profile-page .page-hero-overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(14, 47, 118, 0.15) 50%, rgba(14, 47, 118, 0.6) 80%, var(--bg-main, #F5FEFF) 100%);
+}
+
+.profile-page .page-hero-content {
+    gap: 0.75rem;
+    padding: 0 2rem;
+}
+
+.profile-page .page-hero-title {
+    margin-bottom: 1.25rem;
+}
+
+.profile-page .page-hero-sub {
+    margin-top: 0.25rem;
+}
+
+.profile-page .breadcrumb-nav {
+    margin-top: 0.4rem;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-page .breadcrumb-link:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.profile-page .profil-section {
+    padding: 5rem 0 5.5rem;
     margin: 0 auto;
-}
-
-.profil-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    /* Gap: 2.5rem */
-    align-items: center;
-    margin-bottom: 6rem;
-}
-
-.profil-row-reverse {
-    direction: rtl;
-    /* flip order visually */
-}
-
-.profil-row-reverse>* {
-    direction: ltr;
-    /* reset text direction */
-}
-
-.profil-text-col h2 {
-    font-family: var(--font-primary);
-    font-size: clamp(2rem, 4vw, 3rem);
-    /* Strict H2 */
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    /* Judul ke teks: 1.5rem */
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-}
-
-.profil-text-col p {
-    font-family: var(--font-primary);
-    font-size: 1.125rem;
-    /* p size */
-    color: var(--text-primary);
-    line-height: 1.7;
-    margin-bottom: 1rem;
-}
-
-.profil-image-col {
     position: relative;
+    z-index: 2;
 }
 
-.profil-img {
-    width: 100%;
-    height: 420px;
-    object-fit: cover;
+.profile-page .profil-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    gap: clamp(1.5rem, 3.2vw, 2.5rem);
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 2.25rem;
+    background: #fff;
+    border: 1px solid rgba(14, 47, 118, 0.08);
     border-radius: 12px;
     box-shadow: 0 20px 40px rgba(14, 47, 118, 0.08);
-    transform: scale(1.08);
-    /* Initial zoomed-in state */
-    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.animate-on-scroll.is-visible .profil-img {
-    transform: scale(1);
-    /* Zoom out smoothly on reveal */
+.profile-page .profil-row:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(14, 47, 118, 0.12);
 }
 
-.profil-img-badge {
+.profile-page .profil-row-reverse {
+    direction: rtl;
+}
+
+.profile-page .profil-row-reverse > * {
+    direction: ltr;
+}
+
+.profile-page .profil-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.profile-page .section-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background-color: var(--bg-accent);
+    padding: 4px 14px;
+    border-radius: 30px;
+    margin-bottom: 0.8rem;
+}
+
+.profile-page .profil-text-col h2 {
+    font-family: var(--font-primary);
+    font-size: clamp(1.85rem, 3.5vw, 2.7rem);
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-deep, #072A5E);
+}
+
+.profile-page .profil-text-col p {
+    font-family: var(--font-primary);
+    font-size: clamp(1rem, 1.1vw, 1.08rem);
+    color: #334155;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 62ch;
+}
+
+.profile-page .profil-image-col {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.profile-page .profil-figure {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.profile-page .profil-img {
+    width: 100%;
+    height: min(430px, 56vh);
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    box-shadow: 0 18px 38px rgba(14, 47, 118, 0.1);
+    transform: none;
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.profile-page .profil-figure:hover .profil-img {
+    transform: scale(1.03);
+    box-shadow: 0 22px 46px rgba(14, 47, 118, 0.13);
+}
+
+.profile-page .profil-img-badge {
     position: absolute;
-    bottom: -20px;
-    right: -20px;
+    bottom: 1rem;
+    right: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
     background-color: var(--text-primary);
     color: #fff;
-    padding: 1.2rem 1.8rem;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: var(--shadow-lg);
+    padding: 0.7rem 1rem;
+    border-radius: 30px;
+    text-align: left;
+    box-shadow: 0 10px 20px rgba(7, 42, 94, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.profil-img-badge strong {
+.profile-page .profil-img-badge strong {
     display: block;
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 800;
-    color: var(--bg-accent);
+    color: #fff;
     line-height: 1;
 }
 
-.profil-img-badge span {
-    font-size: 0.75rem;
-    opacity: 0.8;
+.profile-page .profil-img-badge span {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 /* Geografi Grid */
-.profil-geo-section {
+.profile-page .profil-geo-section {
     border-top: 1px solid rgba(14, 47, 118, 0.1);
-    padding-top: 4rem;
+    padding-top: 3rem;
+    margin-top: 0.75rem;
 }
 
-.profil-geo-section h2 {
+.profile-page .profil-geo-section h2 {
     font-family: var(--font-primary);
-    font-size: clamp(2rem, 4vw, 3rem);
-    /* Strict H2 */
+    font-size: clamp(1.85rem, 3.5vw, 2.7rem);
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    /* Judul ke grid: 1.5rem */
+    margin: 0.85rem 0 1.5rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
+    color: var(--color-deep, #072A5E);
 }
 
-.geo-grid {
+.profile-page .geo-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem;
-    /* Gap: 2.5rem */
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
 }
 
-.geo-card {
-    background: #fff;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+.profile-page .geo-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+    padding: 1.35rem 1.25rem;
+    border-radius: 14px;
+    box-shadow: 0 18px 36px rgba(14, 47, 118, 0.08);
     text-align: left;
-    /* Wajib rata kiri */
-    border: 1px solid rgba(14, 47, 118, 0.05);
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(14, 47, 118, 0.08);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
 }
 
-.geo-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 35px rgba(14, 47, 118, 0.1);
-    border-color: rgba(14, 47, 118, 0.1);
+.profile-page .geo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 42px rgba(14, 47, 118, 0.12);
+    border-color: rgba(14, 47, 118, 0.12);
 }
 
-.geo-icon {
-    margin-bottom: 1rem;
+.profile-page .geo-icon {
+    margin-bottom: 0.2rem;
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(11, 77, 187, 0.08);
+    color: var(--color-primary, #0B4DBB);
 }
 
-.geo-card h3 {
+.profile-page .geo-card h3 {
     font-family: var(--font-primary);
-    font-size: 1.5rem;
-    /* Strict H3 */
-    font-weight: 600;
-    margin-bottom: 1rem;
-    /* Judul ke teks: 1rem */
-    line-height: 1.4;
-    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.35;
+    color: var(--color-deep, #072A5E);
 }
 
-.geo-card p {
+.profile-page .geo-card p {
     font-family: var(--font-primary);
-    font-size: 1.125rem;
-    /* p size */
-    color: var(--text-primary);
+    font-size: 1rem;
+    color: #475569;
     line-height: 1.7;
     margin: 0;
+}
+
+@media (max-width: 992px) {
+    .profile-page .profil-row {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+    }
+
+    .profile-page .profil-row-reverse {
+        direction: ltr;
+    }
+
+    .profile-page .profil-image-col {
+        order: -1;
+    }
+
+    .profile-page .geo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-page .profil-section {
+        padding: 4rem 0 5rem;
+    }
+
+    .profile-page .page-hero {
+        min-height: 70vh;
+        padding: 7rem 0 3rem;
+    }
+
+    .profile-page .profil-img {
+        height: 320px;
+    }
+
+    .profile-page .profil-img-badge {
+        position: static;
+        margin-top: 0.9rem;
+        align-items: flex-start;
+    }
+
+    .profile-page .geo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-page .geo-card {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-page *,
+    .profile-page *::before,
+    .profile-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* ============================================================

@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="profile-page">
 
     <!-- NAVBAR -->
     <header id="main-header">
@@ -89,12 +89,14 @@
         <section class="page-hero" style="background-image: url('../assets/images/profil-bg.jpg');">
             <div class="page-hero-overlay"></div>
             <div class="page-hero-content">
+                 <span class="page-hero-tag">Profil</span>
                 <h1 class="page-hero-title">Profil Nepal Van Java</h1>
                 <div class="breadcrumb-nav">
                     <a href="/" class="breadcrumb-link" data-lang-key="nav_home">Beranda</a>
                     <span class="breadcrumb-separator">»</span>
                     <span class="breadcrumb-current" data-lang-key="nav_profil">Profil</span>
                 </div>
+                 <p class="page-hero-sub">Setiap sudut menyimpan keajaiban alam yang tak tertandingi.</p>
             </div>
         </section>
 
@@ -103,72 +105,76 @@
             <div class="container">
 
                 <!-- SEJARAH — Layout Asimetris (Teks Kiri, Gambar Kanan) -->
-                <div class="profil-row">
+                <article class="profil-row" aria-labelledby="history-title">
                     <div class="profil-text-col animate-on-scroll">
                         <span class="section-badge">Sejarah</span>
-                        <h2>Dari Dusun Terpencil Menjadi Destinasi Dunia</h2>
+                        <h2 id="history-title">Dari Dusun Terpencil Menjadi Destinasi Dunia</h2>
                         <p>Dusun Butuh adalah sebuah dusun kecil yang secara administratif masuk dalam wilayah Desa Temanggung, Kecamatan Kaliangkrik, Kabupaten Magelang, Provinsi Jawa Tengah. Terletak pada ketinggian sekitar 1.620 meter di atas permukaan laut (mdpl) di lereng barat Gunung Sumbing.</p>
-                        <p>Popularitasnya meledak sekitar tahun 2019 ketika foto-foto pemukimannya yang bertumpuk dan berkabut menyebar luas di media sosial. Tatanan rumah warga yang padat dan bertingkat, diselimuti kabut gunung dengan latar Gunung Sumbing yang gagah, menciptakan visual yang sangat mirip dengan desa-desa di pegunungan Nepal — sehingga mendapatkan julukan <strong>"Nepal van Java"</strong>.</p>
+                        <p>Popularitasnya meledak sekitar tahun 2019 ketika foto-foto pemukimannya yang bertumpuk dan berkabut menyebar luas di media sosial. Tatanan rumah warga yang padat dan bertingkat, diselimuti kabut gunung dengan latar Gunung Sumbing yang gagah, menciptakan visual yang sangat mirip dengan desa-desa di pegunungan Nepal  sehingga mendapatkan julukan <strong>"Nepal van Java"</strong>.</p>
                         <p>Sebelum viral, warga Dusun Butuh adalah petani tradisional yang mengandalkan hasil kebun sayuran dan kopi. Kini, pariwisata menjadi tulang punggung ekonomi baru mereka, dengan ratusan homestay yang dibuka dari rumah-rumah warga.</p>
                     </div>
                     <div class="profil-image-col animate-on-scroll" style="transition-delay: 0.2s;">
-                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Dusun Butuh dari atas" class="profil-img">
-                        <div class="profil-img-badge">
-                            <strong>1.620</strong>
-                            <span>Meter di atas laut</span>
-                        </div>
+                        <figure class="profil-figure">
+                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop" alt="Pemandangan Dusun Butuh dari atas" class="profil-img" loading="lazy">
+                            <div class="profil-img-badge">
+                                <strong>1.620</strong>
+                                <span>Meter di atas laut</span>
+                            </div>
+                        </figure>
                     </div>
-                </div>
+                </article>
 
                 <!-- BUDAYA — Terbalik (Gambar Kiri, Teks Kanan) -->
-                <div class="profil-row profil-row-reverse">
+                <article class="profil-row profil-row-reverse" aria-labelledby="culture-title">
                     <div class="profil-image-col animate-on-scroll">
-                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=800&auto=format&fit=crop" alt="Aktivitas warga Dusun Butuh" class="profil-img">
+                        <figure class="profil-figure">
+                            <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?q=80&w=800&auto=format&fit=crop" alt="Aktivitas warga Dusun Butuh" class="profil-img" loading="lazy">
+                        </figure>
                     </div>
                     <div class="profil-text-col animate-on-scroll" style="transition-delay: 0.2s;">
                         <span class="section-badge">Budaya & Masyarakat</span>
-                        <h2>Keramahan Warga Lereng Gunung</h2>
+                        <h2 id="culture-title">Keramahan Warga Lereng Gunung</h2>
                         <p>Masyarakat Dusun Butuh adalah masyarakat Jawa yang memegang kuat nilai-nilai gotong royong dan keramahan. Kehidupan sosial mereka sangat erat, dengan ikatan komunitas yang kuat antar sesama petani dan warga desa.</p>
                         <p>Kearifan lokal mereka tercermin dalam cara mereka merawat alam: sistem pertanian terasering (sengkedan) yang menjaga lereng dari erosi, sambil menciptakan pemandangan sawah bertingkat yang indah. Ritual adat seperti bersih desa masih rutin dilaksanakan sebagai bentuk syukur atas hasil bumi yang melimpah.</p>
                         <p>Dengan berkembangnya pariwisata, warga Dusun Butuh berhasil bertransformasi menjadi tuan rumah yang hangat tanpa meninggalkan identitas budaya mereka. Wisatawan tidak hanya melihat pemandangan, tetapi juga merasakan kehangatan keluarga petani gunung yang sesungguhnya.</p>
                     </div>
-                </div>
+                </article>
 
                 <!-- GEOGRAFI -->
-                <div class="profil-geo-section animate-on-scroll">
+                <section class="profil-geo-section animate-on-scroll" aria-labelledby="geography-title">
                     <span class="section-badge">Geografi</span>
-                    <h2>Letak & Kondisi Alam</h2>
-                    <div class="geo-grid">
-                        <div class="geo-card animate-on-scroll" style="transition-delay: 0.1s;">
-                            <div class="geo-icon">
+                    <h2 id="geography-title">Letak & Kondisi Alam</h2>
+                    <div class="geo-grid" role="list">
+                        <div class="geo-card animate-on-scroll" role="listitem" style="transition-delay: 0.1s;">
+                            <div class="geo-icon" aria-hidden="true">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                             </div>
                             <h3>Lokasi</h3>
                             <p>Desa Temanggung, Kec. Kaliangkrik, Kab. Magelang, Jawa Tengah</p>
                         </div>
-                        <div class="geo-card animate-on-scroll" style="transition-delay: 0.2s;">
-                            <div class="geo-icon">
+                        <div class="geo-card animate-on-scroll" role="listitem" style="transition-delay: 0.2s;">
+                            <div class="geo-icon" aria-hidden="true">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20L8.5 8l4 7 3.5-5L22 20H2z"/></svg>
                             </div>
                             <h3>Ketinggian</h3>
                             <p>±1.620 meter di atas permukaan laut (mdpl)</p>
                         </div>
-                        <div class="geo-card animate-on-scroll" style="transition-delay: 0.3s;">
-                            <div class="geo-icon">
+                        <div class="geo-card animate-on-scroll" role="listitem" style="transition-delay: 0.3s;">
+                            <div class="geo-icon" aria-hidden="true">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
                             </div>
                             <h3>Suhu Udara</h3>
                             <p>Rata-rata 14°C – 20°C, sejuk sepanjang tahun</p>
                         </div>
-                        <div class="geo-card animate-on-scroll" style="transition-delay: 0.4s;">
-                            <div class="geo-icon">
+                        <div class="geo-card animate-on-scroll" role="listitem" style="transition-delay: 0.4s;">
+                            <div class="geo-icon" aria-hidden="true">
                                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                             </div>
                             <h3>Jarak dari Kota</h3>
                             <p>±35 km dari pusat Kota Magelang</p>
                         </div>
                     </div>
-                </div>
+                </section>
 
             </div>
         </section>
