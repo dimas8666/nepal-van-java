@@ -11,18 +11,23 @@
 /* Google Fonts loaded via HTML <link> tags */
 
 :root {
-    /* Color Palette - Santorini Theme */
-    --bg-main: #F5FEFF;         /* Latar belakang bersih / langit */
-    --bg-accent: #AAC0E1;       /* Overlay lembut / area sekunder */
-    --text-primary: #0E2F76;    /* Teks judul/utama, warna latar belakang header */
+    /* Color Palette - Strong Blue Mountain Tourism */
+    --bg-main: #EAF3FF;         /* Latar belakang bersih / langit biru muda */
+    --bg-accent: #3B82F6;       /* Sky Blue / aksen cerah */
+    --text-primary: #1E293B;    /* Teks utama - neutral dark */
     --text-secondary: #FFFFFF;  /* Teks kontras pada latar belakang biru tua */
-    --color-cta: #0E2F76;       /* Warna tombol utama (Call to Action) */
+    --color-cta: #0B4DBB;       /* Primary Blue - tombol utama (Call to Action) */
     
-    /* Additional Harmonious Accent Colors for Premium Feel */
-    --color-accent-light: #EBF8FF; /* Soft background tint for cards/sections */
-    --color-accent-dark: #071D4A;  /* Deep navy for footer, dark text or hover states */
-    --color-gold: #D4AF37;         /* Warm sun gold for ratings and highlights */
-    --color-gray: #5A7184;         /* Muted gray for readable body/description text */
+    /* Strong Blue Mountain Accent Colors */
+    --color-primary: #0B4DBB;      /* Primary Blue */
+    --color-strong: #063B8C;       /* Strong Blue */
+    --color-deep: #072A5E;         /* Deep Navy */
+    --color-sky: #3B82F6;          /* Sky Blue */
+    --color-accent-light: #EAF3FF; /* Light Blue Background for cards/sections */
+    --color-accent-dark: #072A5E;  /* Deep navy for footer, dark text or hover states */
+    --color-gold: #C8A415;         /* Warm golden for highlights (cahaya matahari) */
+    --color-nature: #16A34A;       /* Green accent for nature/mountain elements */
+    --color-gray: #475569;         /* Muted gray for readable body/description text */
     
     /* Typography Fonts */
     --font-primary: 'Plus Jakarta Sans', sans-serif;
@@ -46,9 +51,9 @@
     --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     
     /* Box Shadows */
-    --shadow-sm: 0 2px 8px rgba(14, 47, 118, 0.04);
-    --shadow-md: 0 8px 24px rgba(14, 47, 118, 0.08);
-    --shadow-lg: 0 16px 48px rgba(14, 47, 118, 0.12);
+    --shadow-sm: 0 2px 8px rgba(7, 42, 94, 0.05);
+    --shadow-md: 0 8px 24px rgba(7, 42, 94, 0.08);
+    --shadow-lg: 0 16px 48px rgba(7, 42, 94, 0.12);
 }
 
 /* Modern CSS Reset */
@@ -86,8 +91,8 @@ h1, .judul-utama {
     font-size: clamp(2.5rem, 5vw, 4.5rem);
     font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 1.1;
-    color: var(--text-primary);
+    line-height: 1.08;
+    color: var(--color-deep);
     margin-bottom: var(--space-sm);
 }
 
@@ -95,24 +100,24 @@ h2 {
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.2;
-    color: var(--text-primary);
+    line-height: 1.15;
+    color: var(--color-deep);
     margin-bottom: var(--space-sm);
 }
 
 h3 {
     font-size: 1.5rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--text-primary);
     margin-bottom: var(--space-sm);
 }
 
 p {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 400;
-    line-height: 1.7;
-    color: var(--text-primary);
+    line-height: 1.75;
+    color: var(--color-gray);
     margin-bottom: var(--space-md);
 }
 

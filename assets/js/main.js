@@ -114,13 +114,13 @@ document.addEventListener('DOMContentLoaded', () => {
             // Floating Bento Destinations
             bento_tagline: 'EKSPLORASI',
             bento_title: 'Jelajahi Sudut Dusun',
-            bento_dest1_title: 'Sunrise Point Sumbing',
-            bento_dest1_desc: 'Menyaksikan detik-detik terbitnya matahari di atas lautan awan yang magis.',
+            bento_dest1_title: 'Silancur Highland',
+            bento_dest1_desc: 'Hamparan padang rumput hijau di lereng Sumbing dengan panorama gunung dan langit biru yang memukau.',
             bento_dest2_title: 'Lembah Sumbing',
             bento_dest2_desc: 'Perkebunan sayur hijau berundak asri yang memanjakan mata.',
             bento_dest3_title: 'Teras Nepal',
             bento_dest3_desc: 'Sudut pandang terbaik menikmati lanskap rumah bertumpuk Dusun Butuh.',
-            dest_link: 'Lihat Detail &rarr;',
+            dest_link: 'Lihat Detail',
 
             // Impact & CTA
             stat_spot: 'Spot Ikonik',
@@ -164,13 +164,13 @@ document.addEventListener('DOMContentLoaded', () => {
             // Floating Bento Destinations
             bento_tagline: 'EXPLORATION',
             bento_title: 'Explore the Village Corners',
-            bento_dest1_title: 'Sumbing Sunrise Point',
-            bento_dest1_desc: 'Witness the magical sunrise over the sea of clouds.',
+            bento_dest1_title: 'Silancur Highland',
+            bento_dest1_desc: 'Lush green meadows on the slopes of Sumbing with stunning mountain and blue sky panoramas.',
             bento_dest2_title: 'Sumbing Valley',
             bento_dest2_desc: 'Beautiful lush terraced vegetable plantations that soothe the eyes.',
             bento_dest3_title: 'Nepal Terrace',
             bento_dest3_desc: 'The best vantage point to enjoy the stacked house landscape of Dusun Butuh.',
-            dest_link: 'View Details &rarr;',
+            dest_link: 'View Details',
 
             // Impact & CTA
             stat_spot: 'Iconic Spots',
@@ -213,7 +213,15 @@ document.addEventListener('DOMContentLoaded', () => {
                         </span>
                     `;
                 } else {
-                    el.textContent = dict[key];
+                    // Jika elemen punya child <span> + elemen lain (misal SVG),
+                    // hanya update teks di <span> pertama agar ikon tidak terhapus
+                    const textSpan = el.querySelector(':scope > span');
+                    const hasSvg = el.querySelector(':scope > svg');
+                    if (textSpan && hasSvg) {
+                        textSpan.textContent = dict[key];
+                    } else {
+                        el.textContent = dict[key];
+                    }
                 }
             }
         });
@@ -301,7 +309,68 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, observerOptions);
 
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    // Observe all animated elements
+    document.querySelectorAll('.animate-on-scroll, .animate-slide-left, .animate-slide-right, .animate-scale-up').forEach(el => {
         scrollObserver.observe(el);
     });
+
+    /* ============================================================
+       6. NUMBER COUNTER ANIMATION (Home Page Only)
+       Animasi angka bertambah dari 0 ke target, smooth dan ringan.
+       ============================================================ */
+    if (document.body.classList.contains('home-page')) {
+        const counterElements = document.querySelectorAll('[data-count-target]');
+        
+        if (counterElements.length > 0) {
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        const target = parseInt(el.getAttribute('data-count-target'), 10);
+                        const suffix = el.getAttribute('data-count-suffix') || '';
+                        
+                        animateCounter(el, target, suffix);
+                        observer.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counterElements.forEach(el => counterObserver.observe(el));
+        }
+
+        /**
+         * Animasi counter dari 0 ke target value
+         * @param {HTMLElement} el - elemen span angka
+         * @param {number} target - angka target
+         * @param {string} suffix - karakter setelah angka (misal '+')
+         */
+        function animateCounter(el, target, suffix) {
+            const duration = 1800; // ms
+            const startTime = performance.now();
+            
+            el.classList.add('counting');
+
+            function easeOutQuart(t) {
+                return 1 - Math.pow(1 - t, 4);
+            }
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easedProgress = easeOutQuart(progress);
+                const currentValue = Math.round(easedProgress * target);
+
+                el.textContent = currentValue + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = target + suffix;
+                    el.classList.remove('counting');
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+    }
 });

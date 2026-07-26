@@ -19,7 +19,7 @@
 }
 
 /* ============================================
-   NAVBAR / HEADER — Premium Light Glassmorphism
+   NAVBAR / HEADER — Strong Blue Glassmorphism
    ============================================ */
 #main-header {
     position: fixed;
@@ -30,52 +30,44 @@
     max-width: 1200px;
     margin: 20px auto;
     z-index: 1000;
-    padding: 12px 0;
-    border-radius: 20px;
+    padding: 14px 0;
+    border-radius: 16px;
     transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Premium Shiny & Perfectly Transparent Glassmorphism */
+    /* Strong Blue Glassmorphism - Transparent over hero */
     background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.2) 0%,
-        rgba(255, 255, 255, 0.05) 50%,
-        rgba(255, 255, 255, 0.15) 100%
+        rgba(7, 42, 94, 0.15) 0%,
+        rgba(6, 59, 140, 0.08) 50%,
+        rgba(7, 42, 94, 0.12) 100%
     );
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: 
-        0 12px 32px 0 rgba(14, 47, 118, 0.06), 
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+        0 8px 32px 0 rgba(7, 42, 94, 0.1), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     color: #FFFFFF;
 }
 
-/* Scrolled State: adjust padding, margin and background opacity slightly */
+/* Scrolled State: solid white with blue text */
 #main-header.header-scrolled {
-    padding: 8px 0;
+    padding: 10px 0;
     margin: 10px auto;
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.25) 0%,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 255, 255, 0.22) 100%
-    );
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: 
-        0 16px 40px 0 rgba(14, 47, 118, 0.1), 
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-    border-color: rgba(255, 255, 255, 0.45);
-    color: #0E2F76;
+        0 4px 24px 0 rgba(7, 42, 94, 0.1), 
+        0 1px 3px rgba(7, 42, 94, 0.06);
+    border-color: rgba(7, 42, 94, 0.08);
+    color: var(--color-deep, #072A5E);
 }
 
 /* Maintain .nav-adapt to slightly increase opacity when scrolling */
 #main-header.nav-adapt {
-    background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(255, 255, 255, 0.1) 50%,
-        rgba(255, 255, 255, 0.25) 100%
-    );
+    background: rgba(255, 255, 255, 0.97);
 }
 
 /* Nav Container Layout */
@@ -173,18 +165,18 @@
 }
 
 #main-header:not(.header-scrolled) .nav-link .rolling-text-back {
-    color: #0E2F76;
+    color: #FFFFFF;
 }
 
 #main-header:not(.header-scrolled) .nav-link:hover,
 #main-header:not(.header-scrolled) .nav-link.active {
-    background-color: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 4px 12px rgba(14, 47, 118, 0.08);
+    background-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 2px 8px rgba(7, 42, 94, 0.1);
 }
 
 /* Scrolled State */
 #main-header.header-scrolled .nav-link .rolling-text-front {
-    color: #0E2F76;
+    color: var(--color-deep, #072A5E);
 }
 
 #main-header.header-scrolled .nav-link .rolling-text-back {
@@ -193,8 +185,9 @@
 
 #main-header.header-scrolled .nav-link:hover,
 #main-header.header-scrolled .nav-link.active {
-    background-color: #0E2F76;
-    box-shadow: 0 4px 12px rgba(14, 47, 118, 0.15);
+    background-color: var(--color-primary, #0B4DBB);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(11, 77, 187, 0.2);
 }
 
 /* Specific styling for navbar links to align with height 38px */
@@ -242,9 +235,9 @@
     top: 100%;
     left: 50%;
     transform: translateX(-50%) translateY(15px);
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(10px);
-    border-top: 3px solid #0E2F76;
+    border-top: 3px solid var(--color-primary, #0B4DBB);
     min-width: 200px;
     box-shadow: var(--shadow-lg);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
@@ -266,7 +259,7 @@
 .dropdown-link {
     display: block;
     padding: var(--space-sm) var(--space-lg);
-    color: #0E2F76;
+    color: var(--color-deep, #072A5E);
     font-size: 0.95rem;
     font-weight: 600;
     transition: background-color var(--transition-fast), color var(--transition-fast), padding-left var(--transition-fast);
@@ -274,8 +267,8 @@
 
 .dropdown-link:hover,
 .dropdown-link:focus {
-    background-color: rgba(14, 47, 118, 0.05);
-    color: #0E2F76;
+    background-color: rgba(11, 77, 187, 0.06);
+    color: var(--color-primary, #0B4DBB);
     padding-left: calc(var(--space-lg) + 4px); /* Hover indent effect */
 }
 
@@ -403,7 +396,7 @@
     .primary-navigation {
         position: fixed;
         inset: 0 0 0 30%; /* Slides from the right side, occupying 70% width */
-        background-color: var(--text-primary);
+        background-color: var(--color-deep, #072A5E);
         box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
         padding: min(20vh, 8rem) var(--space-lg) var(--space-xl);
         transform: translateX(100%);
@@ -464,41 +457,39 @@
         color: #FFFFFF !important;
     }
     #primary-navigation .nav-link .rolling-text-back {
-        color: #0E2F76 !important;
+        color: var(--color-sky, #3B82F6) !important;
     }
     #primary-navigation .nav-link:hover,
     #primary-navigation .nav-link.active {
-        background-color: rgba(255, 255, 255, 0.95) !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        background-color: rgba(59, 130, 246, 0.15) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
     }
 }
 
 /* ============================================================
-   FOOTER — Pure Glassmorphism & Top Rounded
+   FOOTER — Clean Modern Blue Theme
    ============================================================ */
 .main-footer {
     padding: 3rem 0 1.5rem 0;
     
-    /* Premium Shiny & Transparent Glassmorphism - Matched with Header */
+    /* Clean white glass with subtle blue tint */
     background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.2) 0%,
-        rgba(255, 255, 255, 0.05) 50%,
-        rgba(255, 255, 255, 0.15) 100%
+        180deg,
+        rgba(234, 243, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.98) 100%
     );
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     box-shadow: 
-        0 -12px 32px 0 rgba(14, 47, 118, 0.06), 
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.1);
-    color: #0E2F76;
+        0 -8px 32px 0 rgba(7, 42, 94, 0.04), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    color: var(--color-deep, #072A5E);
     
     /* Footer Shape & Border Refinement */
-    border-radius: 30px 30px 0 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.4);
-    border-left: 1px solid rgba(255, 255, 255, 0.2);
-    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px 24px 0 0;
+    border-top: 1px solid rgba(11, 77, 187, 0.08);
+    border-left: 1px solid rgba(11, 77, 187, 0.04);
+    border-right: 1px solid rgba(11, 77, 187, 0.04);
     border-bottom: none; 
     position: relative;
     z-index: 10;
@@ -523,33 +514,33 @@
     display: inline-block;
     font-size: 1.8rem;
     font-weight: 800;
-    color: #0E2F76;
+    color: var(--color-deep, #072A5E);
     text-decoration: none;
     letter-spacing: -0.5px;
     margin-bottom: 0.75rem;
 }
 
 .footer-logo-accent {
-    color: #0E2F76;
+    color: var(--color-primary, #0B4DBB);
     margin-right: 4px;
 }
 
 .footer-tagline {
     font-size: 0.95rem;
-    line-height: 1.6;
-    color: #0E2F76;
-    font-weight: 500;
+    line-height: 1.7;
+    color: var(--color-gray, #475569);
+    font-weight: 400;
     margin-bottom: 1rem;
     max-width: 280px;
 }
 
 /* --- Kolom 2 & 3: Heading --- */
 .footer-col-heading {
-    font-size: 0.85rem;
-    font-weight: 800;
+    font-size: 0.82rem;
+    font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #0E2F76;
+    color: var(--color-primary, #0B4DBB);
     margin-bottom: 1.2rem;
 }
 
@@ -571,15 +562,15 @@
 .footer-link {
     display: inline-flex;
     align-items: center;
-    color: #0E2F76;
+    color: var(--color-deep, #072A5E);
     font-size: 0.95rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     transition: all 0.3s ease;
 }
 
 .footer-link:hover {
-    color: #0E2F76;
+    color: var(--color-primary, #0B4DBB);
     transform: translateY(-1px);
 }
 
@@ -602,13 +593,13 @@
     align-items: center;
     gap: 8px;
     font-size: 0.95rem;
-    font-weight: 600;
-    color: #0E2F76;
+    font-weight: 500;
+    color: var(--color-deep, #072A5E);
 }
 
 .footer-contact-icon {
     flex-shrink: 0;
-    color: #0E2F76;
+    color: var(--color-primary, #0B4DBB);
 }
 
 .footer-wa-link {
@@ -638,29 +629,30 @@
     height: 32px;
     border-radius: 50%;
     background: transparent;
-    border: 1px solid #0E2F76;
-    color: #0E2F76;
+    border: 1px solid var(--color-primary, #0B4DBB);
+    color: var(--color-primary, #0B4DBB);
     transition: all 0.3s ease;
     text-decoration: none;
 }
 
 .footer-social-horizontal .social-icon-btn:hover {
-    background: #0E2F76;
+    background: var(--color-primary, #0B4DBB);
     color: #FFF;
     transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(11, 77, 187, 0.25);
 }
 
 /* --- Bottom Bar --- */
 .footer-bottom-bar {
-    border-top: 1px solid rgba(14, 47, 118, 0.15);
+    border-top: 1px solid rgba(11, 77, 187, 0.1);
     padding: 1rem 0 0 0;
     text-align: center;
 }
 
 .footer-copyright {
     font-size: 0.85rem;
-    font-weight: 600;
-    color: #0E2F76;
+    font-weight: 500;
+    color: var(--color-gray, #475569);
     margin: 0;
 }
 

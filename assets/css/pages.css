@@ -28,19 +28,22 @@ body {
     justify-content: center;
     padding-bottom: 0;
     overflow: hidden;
-    background: url('../images/hero-bg.jpg') center/cover no-repeat;
+    background: url('../images/hero-bg.jpg') center center / cover no-repeat;
+    /* Ensure sharp rendering - no blur or pixelation */
+    image-rendering: auto;
+    -webkit-image-rendering: auto;
 }
 
 .hero-image-overlay {
     position: absolute;
     inset: 0;
-    /* Soft top dark overlay to expose navbar, merging into pure light blue-white background color (--bg-main = #F5FEFF) */
+    /* Strong blue mountain overlay - elegan, sejuk, dan mendalam */
     background: linear-gradient(180deg,
-            rgba(14, 47, 118, 0.45) 0%,
-            rgba(14, 47, 118, 0.2) 40%,
-            rgba(245, 254, 255, 0.1) 60%,
-            rgba(245, 254, 255, 0.8) 85%,
-            var(--bg-main, #F5FEFF) 100%);
+            rgba(7, 42, 94, 0.6) 0%,
+            rgba(6, 59, 140, 0.45) 35%,
+            rgba(11, 77, 187, 0.3) 55%,
+            rgba(234, 243, 255, 0.5) 80%,
+            var(--bg-main, #EAF3FF) 100%);
     z-index: 1;
 }
 
@@ -51,8 +54,8 @@ body {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 1.5rem;
-    max-width: 900px;
+    gap: 1.25rem;
+    max-width: 850px;
     margin: 0 auto;
     width: 100%;
     padding: 0 2rem;
@@ -61,39 +64,39 @@ body {
 
 .cinematic-hero .hero-title {
     font-family: var(--font-primary);
-    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.1;
     letter-spacing: -0.03em;
-    color: var(--text-primary, #0E2F76);
-    text-shadow: 0 2px 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
+    color: #FFFFFF;
+    text-shadow: 0 2px 24px rgba(7, 42, 94, 0.4), 0 0 60px rgba(7, 42, 94, 0.15);
     animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .cinematic-hero .hero-subtitle {
     font-family: var(--font-primary);
-    font-size: clamp(1rem, 1.8vw, 1.25rem);
-    font-weight: 600;
-    color: var(--text-primary, #0E2F76);
-    line-height: 1.7;
-    max-width: 700px;
-    text-shadow: 0 2px 20px rgba(255, 255, 255, 0.8);
-    margin-bottom: 0;
+    font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    max-width: 620px;
+    text-shadow: 0 1px 12px rgba(7, 42, 94, 0.3);
+    margin-bottom: 0.5rem;
     animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 
 .cinematic-hero .hero-tagline {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--text-primary, #0E2F76);
-    background-color: rgba(255, 255, 255, 0.5);
-    padding: 6px 16px;
+    color: #FFFFFF;
+    background-color: rgba(11, 77, 187, 0.35);
+    padding: 8px 20px;
     border-radius: 50px;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(14, 47, 118, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
@@ -101,8 +104,8 @@ body {
    2. STICKY STORY SECTION
    ==================================================== */
 .sticky-story-section {
-    padding: 12rem 2rem;
-    background-color: var(--bg-main, #F5FEFF);
+    padding: 10rem 2rem;
+    background-color: var(--bg-main, #EAF3FF);
     position: relative;
     z-index: 2;
 }
@@ -110,7 +113,7 @@ body {
 .story-grid {
     display: grid;
     grid-template-columns: 1.25fr 0.75fr;
-    gap: 5rem;
+    gap: 4.5rem;
     max-width: 1200px;
     margin: 0 auto;
     align-items: start;
@@ -119,31 +122,31 @@ body {
 .story-text-col {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
     text-align: left;
 }
 
 .story-tagline {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--bg-accent, #AAC0E1);
+    color: var(--color-primary, #0B4DBB);
 }
 
 .story-title {
-    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
     font-weight: 800;
-    color: var(--text-primary, #0E2F76);
-    line-height: 1.15;
+    color: var(--color-deep, #072A5E);
+    line-height: 1.1;
     margin-bottom: 0.5rem;
 }
 
 .story-p {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.8;
-    color: var(--text-primary, #0E2F76);
-    opacity: 0.85;
+    color: var(--color-gray, #475569);
+    opacity: 1;
     margin: 0;
 }
 
@@ -154,10 +157,10 @@ body {
 .sticky-image-wrapper {
     position: sticky;
     top: 120px;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
-    border: 8px solid #ffffff;
-    box-shadow: 0 30px 60px rgba(14, 47, 118, 0.08);
+    border: 6px solid #ffffff;
+    box-shadow: 0 24px 48px rgba(7, 42, 94, 0.1), 0 8px 16px rgba(7, 42, 94, 0.06);
 }
 
 .story-portrait-img {
@@ -171,38 +174,38 @@ body {
    3. FLOATING BENTO SECTION
    ==================================================== */
 .floating-bento-section {
-    padding: 12rem 2rem;
-    background-color: var(--bg-main, #F5FEFF);
+    padding: 10rem 2rem;
+    background-color: #FFFFFF;
     position: relative;
     z-index: 2;
 }
 
 .bento-header {
     text-align: center;
-    margin-bottom: 5rem;
+    margin-bottom: 4rem;
 }
 
 .bento-tagline {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: var(--bg-accent, #AAC0E1);
+    color: var(--color-primary, #0B4DBB);
     display: block;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 
 .bento-section-title {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 800;
-    color: var(--text-primary, #0E2F76);
+    color: var(--color-deep, #072A5E);
 }
 
 .bento-grid {
     display: grid;
     grid-template-columns: 1.4fr 1fr 1fr;
-    grid-auto-rows: 320px;
-    gap: 2.5rem;
+    grid-auto-rows: 300px;
+    gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -224,17 +227,17 @@ body {
 
 .bento-card {
     position: relative;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 20px 40px rgba(14, 47, 118, 0.05);
+    box-shadow: 0 12px 32px rgba(7, 42, 94, 0.08);
     cursor: pointer;
     height: 100%;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .bento-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 30px 60px rgba(14, 47, 118, 0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(7, 42, 94, 0.15);
 }
 
 .bento-img {
@@ -252,17 +255,15 @@ body {
 .bento-overlay-glass {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: linear-gradient(180deg, transparent 30%, rgba(7, 42, 94, 0.9) 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 2.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 2rem;
+    border-top: none;
     opacity: 0;
-    transform: translateY(100%);
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(10px);
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 2;
 }
 
@@ -272,11 +273,11 @@ body {
 }
 
 .bento-card-title {
-    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 0.75rem;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .bento-card-title .rolling-link {
@@ -290,8 +291,8 @@ body {
 }
 
 .bento-card-title .rolling-text-back {
-    color: #75E6A4;
-    /* Light accent mint green */
+    color: var(--color-sky, #3B82F6);
+    /* Sky blue accent on hover */
 }
 
 /* Trigger rolling text inside Bento Card on card hover */
@@ -304,25 +305,41 @@ body {
 }
 
 .bento-card-desc {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .bento-card-link {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: var(--bg-accent, #AAC0E1);
+    color: #FFFFFF;
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    transition: color 0.3s ease;
+    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    background: var(--color-primary, #0B4DBB);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 2px 8px rgba(11, 77, 187, 0.3);
 }
 
 .bento-card-link:hover {
+    background: var(--color-sky, #3B82F6);
     color: #ffffff;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.bento-card-link svg {
+    transition: transform 0.3s ease;
+}
+
+.bento-card-link:hover svg {
+    transform: translateX(3px);
 }
 
 /* ====================================================
@@ -330,8 +347,8 @@ body {
    ==================================================== */
 .impact-cta-section {
     position: relative;
-    padding: 12rem 2rem;
-    background: linear-gradient(135deg, #091E4A 0%, #0E2F76 50%, #174EBE 100%);
+    padding: 10rem 2rem;
+    background: linear-gradient(135deg, #072A5E 0%, #063B8C 40%, #0B4DBB 100%);
     color: #ffffff;
     overflow: hidden;
     z-index: 2;
@@ -340,7 +357,8 @@ body {
 .impact-overlay {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(23, 78, 190, 0.18) 0%, transparent 75%);
+    background: radial-gradient(ellipse at 30% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(22, 163, 74, 0.06) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -350,7 +368,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6rem;
+    gap: 5rem;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -358,7 +376,7 @@ body {
 .impact-stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 4rem;
+    gap: 3.5rem;
     width: 100%;
     max-width: 900px;
     text-align: center;
@@ -368,69 +386,69 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.5rem;
 }
 
 .impact-stat-number {
-    font-size: clamp(3rem, 6vw, 5rem);
+    font-size: clamp(3rem, 6vw, 4.5rem);
     font-weight: 800;
     color: #ffffff;
     line-height: 1;
-    text-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+    text-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
     font-family: var(--font-primary);
 }
 
 .impact-stat-label {
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.82rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--bg-accent, #AAC0E1);
+    color: var(--color-sky, #3B82F6);
 }
 
 .impact-cta-content {
     text-align: center;
-    max-width: 700px;
+    max-width: 650px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .impact-cta-title {
-    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
     font-weight: 800;
     color: #ffffff;
-    line-height: 1.25;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
 .impact-cta-desc {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.8;
-    color: rgba(255, 255, 255, 0.8);
-    max-width: 600px;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 560px;
 }
 
 .btn-glow-cta {
     display: inline-block;
-    padding: 1.1rem 3rem;
-    font-size: 1.05rem;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: #0E2F76;
+    color: var(--color-deep, #072A5E);
     background-color: #ffffff;
     border-radius: 50px;
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 0 25px rgba(255, 255, 255, 0.35), 0 10px 25px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.15);
     border: 2px solid #ffffff;
 }
 
 .btn-glow-cta:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     background-color: transparent;
     color: #ffffff;
-    box-shadow: 0 0 35px rgba(255, 255, 255, 0.55), 0 15px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.4), 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 
 /* ====================================================
@@ -467,11 +485,11 @@ body {
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .scroll-indicator svg {
-    opacity: 0.7;
+    opacity: 0.8;
 }
 
 @keyframes scrollBounce {
@@ -557,6 +575,22 @@ body {
 
     .bento-overlay-glass {
         padding: 1.5rem;
+    }
+
+    .bento-card-link {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.9rem;
+    }
+
+    .bento-card-title {
+        font-size: 1.1rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .bento-card-desc {
+        font-size: 0.82rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.5;
     }
 
     .impact-stats-grid {
@@ -1485,7 +1519,7 @@ body {
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--bg-accent);
+    color: var(--color-sky, #3B82F6);
     margin-bottom: 0.5rem;
 }
 
@@ -1493,22 +1527,49 @@ body {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-top: 0.5rem;
+    justify-content: center;
+    margin-top: 1rem;
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.btn-hero-primary {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background-color: #FFFFFF;
+    color: var(--color-deep, #072A5E);
+    border: 2px solid #FFFFFF;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.btn-hero-primary:hover {
+    background-color: var(--color-primary, #0B4DBB);
+    color: #FFFFFF;
+    border-color: var(--color-primary, #0B4DBB);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(11, 77, 187, 0.3);
 }
 
 .btn-hero-secondary {
     display: inline-block;
-    padding: 0.8rem 2rem;
+    padding: 0.9rem 2.2rem;
     border: 2px solid rgba(255, 255, 255, 0.6);
     color: #fff;
     border-radius: 50px;
     font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
     transition: all 0.3s ease;
 }
 
 .btn-hero-secondary:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.12);
     border-color: #fff;
+    transform: translateY(-2px);
 }
 
 /* ============================================================
@@ -2500,10 +2561,237 @@ body {
 }
 
 /* ============================================================
-   HOME PAGE - EXCLUSIVE PREMIUM BACKGROUND & GLASSMORPHISM
-   Deep Navy Royal Blue Edition (Deleted / Scoped to Light Bg)
+   LANDING PAGE ANIMATIONS — Beranda Only (scoped to .home-page)
+   ============================================================ */
+
+/* --- Staggered Fade In Up (untuk children elements) --- */
+body.home-page .animate-on-scroll.is-visible [data-stagger] {
+    animation: staggerFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--stagger-index, 0) * 0.12s);
+    opacity: 0;
+}
+
+@keyframes staggerFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Slide In from Left --- */
+body.home-page .animate-slide-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.home-page .animate-slide-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Slide In from Right --- */
+body.home-page .animate-slide-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.home-page .animate-slide-right.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Scale Up Reveal --- */
+body.home-page .animate-scale-up {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.home-page .animate-scale-up.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --- Bento Card Staggered Entrance --- */
+body.home-page .bento-card {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.home-page .bento-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+body.home-page .bento-card:nth-child(1) { transition-delay: 0s; }
+body.home-page .bento-card:nth-child(2) { transition-delay: 0.15s; }
+body.home-page .bento-card:nth-child(3) { transition-delay: 0.3s; }
+
+/* --- Impact Stat Cards Staggered Pop --- */
+body.home-page .impact-stat-card {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.home-page .impact-stat-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+body.home-page .impact-stat-card:nth-child(1) { transition-delay: 0s; }
+body.home-page .impact-stat-card:nth-child(2) { transition-delay: 0.2s; }
+body.home-page .impact-stat-card:nth-child(3) { transition-delay: 0.4s; }
+
+/* --- Number Counter Animation (smooth count-up via JS) --- */
+body.home-page .impact-stat-number {
+    transition: transform 0.3s ease;
+}
+
+body.home-page .impact-stat-number.counting {
+    transform: scale(1.05);
+}
+
+/* --- Story Section Image Zoom Reveal --- */
+body.home-page .sticky-image-wrapper {
+    overflow: hidden;
+}
+
+body.home-page .sticky-image-wrapper .story-portrait-img {
+    transform: scale(1.08);
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.home-page .sticky-image-wrapper.is-visible .story-portrait-img {
+    transform: scale(1);
+}
+
+/* --- Floating Subtle Animation (untuk decorative elements) --- */
+@keyframes floatSubtle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+body.home-page .scroll-indicator {
+    animation: floatSubtle 3s ease-in-out infinite;
+}
+
+/* --- Hero Tagline Shimmer Effect --- */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+    100% {
+        background-position: 200% center;
+    }
+}
+
+body.home-page .hero-tagline {
+    background-image: linear-gradient(
+        90deg, 
+        rgba(255,255,255,0) 0%, 
+        rgba(255,255,255,0.15) 50%, 
+        rgba(255,255,255,0) 100%
+    );
+    background-size: 200% 100%;
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both, 
+               shimmer 4s ease-in-out 2s infinite;
+}
+
+/* --- CTA Button Pulse Glow --- */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2), 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.3), 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+}
+
+body.home-page .btn-hero-primary {
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both,
+               pulseGlow 3s ease-in-out 2.5s infinite;
+}
+
+/* --- Story Paragraphs Staggered Reveal --- */
+body.home-page .story-text-col.is-visible .story-tagline {
+    animation: staggerFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards;
+    opacity: 0;
+}
+
+body.home-page .story-text-col.is-visible .story-title {
+    animation: staggerFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    opacity: 0;
+}
+
+body.home-page .story-text-col.is-visible .story-p:nth-child(3) {
+    animation: staggerFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    opacity: 0;
+}
+
+body.home-page .story-text-col.is-visible .story-p:nth-child(4) {
+    animation: staggerFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+    opacity: 0;
+}
+
+body.home-page .story-text-col.is-visible .story-p:nth-child(5) {
+    animation: staggerFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+    opacity: 0;
+}
+
+/* --- Impact CTA content stagger --- */
+body.home-page .impact-cta-content.is-visible .impact-cta-title {
+    animation: staggerFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards;
+    opacity: 0;
+}
+
+body.home-page .impact-cta-content.is-visible .impact-cta-desc {
+    animation: staggerFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    opacity: 0;
+}
+
+body.home-page .impact-cta-content.is-visible .btn-glow-cta {
+    animation: staggerFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    opacity: 0;
+}
+
+/* --- Reduced Motion Preference --- */
+@media (prefers-reduced-motion: reduce) {
+    body.home-page .animate-on-scroll,
+    body.home-page .animate-slide-left,
+    body.home-page .animate-slide-right,
+    body.home-page .animate-scale-up,
+    body.home-page .bento-card,
+    body.home-page .impact-stat-card {
+        transition-duration: 0.01s !important;
+        animation-duration: 0.01s !important;
+    }
+
+    body.home-page .scroll-indicator,
+    body.home-page .hero-tagline,
+    body.home-page .btn-hero-primary {
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   HOME PAGE - Strong Blue Mountain Tourism Theme
    ============================================================ */
 body.home-page {
-    background-color: var(--bg-main, #F5FEFF);
-    color: var(--text-primary);
+    background-color: var(--bg-main, #EAF3FF);
+    color: var(--text-primary, #1E293B);
 }
