@@ -23,6 +23,7 @@
    ============================================ */
 #main-header {
     position: fixed;
+<<<<<<< Updated upstream
     top: 0;
     left: 0; 
     right: 0;
@@ -63,6 +64,50 @@
         0 1px 3px rgba(7, 42, 94, 0.06);
     border-color: rgba(7, 42, 94, 0.08);
     color: var(--color-deep, #072A5E);
+=======
+    inset: 0 auto auto 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, calc(100% - 32px));
+    margin-top: 16px;
+
+    z-index: 1000;
+
+    padding: 10px 0;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(255,255,255,.28);
+
+    box-shadow:
+        0 10px 28px rgba(14,47,118,.08),
+        inset 0 1px 0 rgba(255,255,255,.35);
+
+    transition:
+        background-color .35s ease,
+        backdrop-filter .35s ease,
+        padding .35s ease,
+        margin .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+/* Scrolled State: adjust padding, margin and background opacity slightly */
+#main-header.header-scrolled{
+    padding:8px 0;
+    margin-top:10px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.45);
+    box-shadow:
+        0 14px 34px rgba(14,47,118,.12);
+    color:#0E2F76;
+>>>>>>> Stashed changes
 }
 
 /* Maintain .nav-adapt to slightly increase opacity when scrolling */
@@ -71,13 +116,13 @@
 }
 
 /* Nav Container Layout */
-.nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    max-width:1200px;
+    margin:auto;
+    padding:0 28px;
 }
 
 /* Logo Styling */
@@ -111,20 +156,23 @@
     position: relative;
 }
 
-.nav-link {
-    color: inherit;
-    font-weight: 600;
-    font-size: 0.95rem;
-    padding: 0 16px;
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    border-radius: 50px;
-    white-space: nowrap;
-    overflow: hidden;
-    position: relative;
+.nav-link{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    height:42px;
+    padding:0 18px;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:.95rem;
+    font-weight:600;
+    color:inherit;
+    transition:
+        color .25s ease,
+        background-color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease;
 }
 
 /* Rolling Text Animation on Hover */
@@ -164,15 +212,26 @@
     color: #FFFFFF;
 }
 
+<<<<<<< Updated upstream
 #main-header:not(.header-scrolled) .nav-link .rolling-text-back {
     color: #FFFFFF;
+=======
+#main-header:not(.header-scrolled) .nav-link .rolling-text-back { 
+    color: #0E2F76;
+>>>>>>> Stashed changes
 }
 
 #main-header:not(.header-scrolled) .nav-link:hover,
 #main-header:not(.header-scrolled) .nav-link.active {
+<<<<<<< Updated upstream
     background-color: rgba(255, 255, 255, 0.18);
     box-shadow: 0 2px 8px rgba(7, 42, 94, 0.1);
 }
+=======
+    background:rgba(255,255,255,.92);
+    box-shadow:0 8px 20px rgba(14,47,118,.08);
+    }
+>>>>>>> Stashed changes
 
 /* Scrolled State */
 #main-header.header-scrolled .nav-link .rolling-text-front {
@@ -185,10 +244,17 @@
 
 #main-header.header-scrolled .nav-link:hover,
 #main-header.header-scrolled .nav-link.active {
+<<<<<<< Updated upstream
     background-color: var(--color-primary, #0B4DBB);
     color: #FFFFFF;
     box-shadow: 0 4px 12px rgba(11, 77, 187, 0.2);
 }
+=======
+    background-color: #0E2F76;
+    color: #fff;
+    box-shadow:0 8px 20px rgba(14,47,118,.18);
+    }
+>>>>>>> Stashed changes
 
 /* Specific styling for navbar links to align with height 38px */
 .nav-link.rolling-link {
@@ -235,9 +301,18 @@
     top: 100%;
     left: 50%;
     transform: translateX(-50%) translateY(15px);
+<<<<<<< Updated upstream
     background-color: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(10px);
     border-top: 3px solid var(--color-primary, #0B4DBB);
+=======
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow: 0 18px 42px rgba(14,47,118,.12);
+    border-top: 3px solid #0E2F76;
+>>>>>>> Stashed changes
     min-width: 200px;
     box-shadow: var(--shadow-lg);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
@@ -393,7 +468,8 @@
         display: block;
     }
 
-    .primary-navigation {
+    
+    #primary-navigation {
         position: fixed;
         inset: 0 0 0 30%; /* Slides from the right side, occupying 70% width */
         background-color: var(--color-deep, #072A5E);
@@ -401,12 +477,11 @@
         padding: min(20vh, 8rem) var(--space-lg) var(--space-xl);
         transform: translateX(100%);
         transition: transform var(--transition-normal);
-        z-index: 1000;
-    }
-
-    .primary-navigation[data-visible="true"] {
+        z-index: 1000; }
+    
+    #primary-navigation[data-visible="true"] {
         transform: translateX(0);
-    }
+    } 
 
     .nav-menu {
         flex-direction: column;
@@ -470,7 +545,7 @@
    FOOTER — Clean Modern Blue Theme
    ============================================================ */
 .main-footer {
-    padding: 3rem 0 1.5rem 0;
+    padding: 2.5rem 0 1.25rem;
     
     /* Clean white glass with subtle blue tint */
     background: linear-gradient(
@@ -478,8 +553,13 @@
         rgba(234, 243, 255, 0.95) 0%,
         rgba(255, 255, 255, 0.98) 100%
     );
+<<<<<<< Updated upstream
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+=======
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+>>>>>>> Stashed changes
     box-shadow: 
         0 -8px 32px 0 rgba(7, 42, 94, 0.04), 
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
