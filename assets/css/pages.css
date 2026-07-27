@@ -8,7 +8,7 @@ body {
 }
 
 /* ----------------------------------------------------
-   Website Profil Desa Wisata "Nepal van Java"
+   Website Profil Desa Wisata "Nepal Van Java"
    Pages Stylesheet (pages.css)
    - Specific designs for individual pages / sections
    ---------------------------------------------------- */
@@ -100,6 +100,110 @@ body {
     animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 
+/* --- Destinasi Hero Variant --- */
+.cinematic-hero--destinasi {
+    background: url('../images/hero-destinasi.jpg') center center / cover no-repeat;
+    image-rendering: auto;
+}
+
+/* Smooth zoom animation on hero background image */
+.cinematic-hero--destinasi::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    animation: heroSmoothZoom 18s ease-in-out infinite alternate;
+    transform-origin: center center;
+}
+
+@keyframes heroSmoothZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+/* Ensure overlay and content sit above the zooming pseudo-element */
+.cinematic-hero--destinasi .hero-image-overlay {
+    z-index: 1;
+}
+
+.cinematic-hero--destinasi .cinematic-hero-content {
+    z-index: 3;
+}
+
+.cinematic-hero--destinasi .scroll-indicator {
+    z-index: 5;
+}
+
+.hero-title--two-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.hero-title-line {
+    display: block;
+    white-space: nowrap;
+    color: #FFFFFF;
+}
+
+/* Staggered entrance for destinasi hero children */
+.cinematic-hero--destinasi .hero-tagline {
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.cinematic-hero--destinasi .hero-title {
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.cinematic-hero--destinasi .hero-subtitle {
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+/* Destinasi card entrance animation */
+.destinasi-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.destinasi-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cinematic-hero--destinasi::after {
+        animation: none;
+    }
+    .cinematic-hero--destinasi .hero-tagline,
+    .cinematic-hero--destinasi .hero-title,
+    .cinematic-hero--destinasi .hero-subtitle {
+        animation: none;
+        opacity: 1;
+    }
+    .destinasi-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Responsive hero title two-line */
+@media (max-width: 767px) {
+    .hero-title--two-line {
+        align-items: center;
+    }
+    .hero-title-line {
+        white-space: normal;
+        text-align: center;
+    }
+}
+
 /* ====================================================
    2. STICKY STORY SECTION
    ==================================================== */
@@ -187,21 +291,21 @@ body {
 }
 
 /* ====================================================
-   3. FLOATING BENTO SECTION
+   3. EKSPLORASI SECTION — Dynamic Card Grid
    ==================================================== */
-.floating-bento-section {
+.eksplorasi-section {
     padding: 7rem 2rem;
     background-color: #FFFFFF;
     position: relative;
     z-index: 2;
 }
 
-.bento-header {
+.eksplorasi-header {
     text-align: center;
-    margin-bottom: 3.5rem;
+    margin-bottom: 3rem;
 }
 
-.bento-tagline {
+.eksplorasi-tagline {
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 3.5px;
@@ -211,7 +315,7 @@ body {
     margin-bottom: 0.6rem;
 }
 
-.bento-section-title {
+.eksplorasi-title {
     font-size: clamp(1.75rem, 3.5vw, 2.4rem);
     font-weight: 800;
     color: var(--color-deep, #072A5E);
@@ -219,145 +323,194 @@ body {
     line-height: 1.15;
 }
 
-.bento-grid {
+/* Card Grid — 3 per row desktop */
+.eksplorasi-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    grid-auto-rows: 300px;
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.bento-card-large {
-    grid-column: span 2;
-    grid-row: span 2;
-}
-
-.bento-card-medium {
-    grid-column: span 1;
-    grid-row: span 1;
-}
-
-.bento-card-tall {
-    grid-column: span 1;
-    grid-row: span 1;
-}
-
-.bento-card {
-    position: relative;
+/* Individual Card */
+.eks-card {
+    background: #FFFFFF;
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(7, 42, 94, 0.08);
-    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(7, 42, 94, 0.06);
+    border: 1px solid rgba(7, 42, 94, 0.06);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bento-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 48px rgba(7, 42, 94, 0.15);
+.eks-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 36px rgba(7, 42, 94, 0.12);
 }
 
-.bento-img {
+.eks-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Card Image */
+.eks-card-img-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.eks-card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bento-card:hover .bento-img {
-    transform: scale(1.08);
+.eks-card:hover .eks-card-img {
+    transform: scale(1.05);
 }
 
-.bento-overlay-glass {
+.eks-card-badge {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 30%, rgba(7, 42, 94, 0.9) 100%);
+    top: 0.75rem;
+    left: 0.75rem;
+    background: var(--color-deep, #072A5E);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* Card Body */
+.eks-card-body {
+    padding: 1.25rem 1.5rem 1.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 2rem;
-    border-top: none;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 2;
+    flex-grow: 1;
 }
 
-.bento-card:hover .bento-overlay-glass {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.bento-card-title {
-    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+.eks-card-name {
+    font-size: 1.1rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--color-deep, #072A5E);
+    line-height: 1.3;
     margin-bottom: 0.5rem;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.bento-card-title .rolling-link {
-    color: #ffffff;
-    display: inline-block;
-    width: 100%;
-}
-
-.bento-card-title .rolling-text-front {
-    color: #ffffff;
-}
-
-.bento-card-title .rolling-text-back {
-    color: var(--color-sky, #3B82F6);
-    /* Sky blue accent on hover */
-}
-
-/* Trigger rolling text inside Bento Card on card hover */
-.bento-card:hover .bento-card-title .rolling-text-wrap {
-    transform: translateY(-100%);
-}
-
-.bento-card:hover .bento-card-title .rolling-text-front {
-    opacity: 0;
-}
-
-.bento-card-desc {
-    font-size: 0.9rem;
+.eks-card-desc {
+    font-size: 0.88rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 1.25rem;
+    color: var(--color-gray, #475569);
+    margin-bottom: 1rem;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.bento-card-link {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    align-self: flex-start;
-    display: inline-flex;
+.eks-card-meta {
+    display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.5rem 1.1rem;
-    border-radius: 50px;
+    margin-top: auto;
+}
+
+.eks-card-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-primary, #0B4DBB);
+}
+
+.eks-card-location svg {
+    flex-shrink: 0;
+}
+
+/* "Lihat Semua Destinasi" button */
+.eksplorasi-footer {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.btn-lihat-semua {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2rem;
     background: var(--color-primary, #0B4DBB);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 50px;
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 2px 8px rgba(11, 77, 187, 0.3);
+    box-shadow: 0 4px 16px rgba(11, 77, 187, 0.2);
 }
 
-.bento-card-link:hover {
-    background: var(--color-sky, #3B82F6);
-    color: #ffffff;
-    transform: translateX(4px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+.btn-lihat-semua:hover {
+    background: var(--color-deep, #072A5E);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(7, 42, 94, 0.25);
 }
 
-.bento-card-link svg {
+.btn-lihat-semua svg {
     transition: transform 0.3s ease;
 }
 
-.bento-card-link:hover svg {
-    transform: translateX(3px);
+.btn-lihat-semua:hover svg {
+    transform: translateX(4px);
+}
+
+/* Responsive: Tablet */
+@media (max-width: 1024px) {
+    .eksplorasi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* Responsive: Mobile */
+@media (max-width: 767px) {
+    .eksplorasi-section {
+        padding: 4rem 1.25rem;
+    }
+
+    .eksplorasi-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .eksplorasi-header {
+        margin-bottom: 2rem;
+    }
+
+    .eks-card-body {
+        padding: 1rem 1.25rem 1.25rem;
+    }
+
+    .btn-lihat-semua {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 /* ====================================================
@@ -556,22 +709,6 @@ body {
     .story-p {
         max-width: 100%;
     }
-
-    .bento-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 280px;
-    }
-
-    .bento-card-large {
-        grid-column: span 2;
-        grid-row: span 2;
-    }
-
-    .bento-card-medium,
-    .bento-card-tall {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
 }
 
 @media (max-width: 768px) {
@@ -580,7 +717,6 @@ body {
     }
 
     .sticky-story-section,
-    .floating-bento-section,
     .impact-cta-section {
         padding: 4rem 1.25rem;
     }
@@ -602,37 +738,6 @@ body {
 
     .story-portrait-img {
         height: 280px;
-    }
-
-    .bento-grid {
-        grid-template-columns: 1fr;
-        grid-auto-rows: 250px;
-        gap: 1.5rem;
-    }
-
-    .bento-card-large {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
-
-    .bento-overlay-glass {
-        padding: 1.5rem;
-    }
-
-    .bento-card-link {
-        font-size: 0.75rem;
-        padding: 0.4rem 0.9rem;
-    }
-
-    .bento-card-title {
-        font-size: 1.1rem;
-        margin-bottom: 0.35rem;
-    }
-
-    .bento-card-desc {
-        font-size: 0.82rem;
-        margin-bottom: 0.75rem;
-        line-height: 1.5;
     }
 
     .impact-stats-grid {
@@ -1750,7 +1855,7 @@ body {
    HALAMAN PROFIL
    ============================================================ */
 .profil-section {
-    padding: 6rem 2rem;
+    padding: 6rem 2rem 7rem;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -1759,148 +1864,357 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
-    /* Gap: 2.5rem */
     align-items: center;
-    margin-bottom: 6rem;
+    margin-bottom: 2.5rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(7, 42, 94, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(7, 42, 94, 0.06);
+    backdrop-filter: blur(10px);
 }
 
 .profil-row-reverse {
     direction: rtl;
-    /* flip order visually */
 }
 
 .profil-row-reverse>* {
     direction: ltr;
-    /* reset text direction */
+}
+
+.profil-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 .profil-text-col h2 {
     font-family: var(--font-primary);
     font-size: clamp(2rem, 4vw, 3rem);
-    /* Strict H2 */
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    /* Judul ke teks: 1.5rem */
+    margin-bottom: 0.25rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
 }
 
 .profil-text-col p {
     font-family: var(--font-primary);
-    font-size: 1.125rem;
-    /* p size */
+    font-size: 1.0625rem;
     color: var(--text-primary);
-    line-height: 1.7;
-    margin-bottom: 1rem;
+    line-height: 1.8;
+    margin-bottom: 0;
 }
 
 .profil-image-col {
     position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.profil-figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 0.9rem;
+    background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(234,243,255,0.9));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.profil-figure::before,
+.profil-figure::after {
+    content: "";
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-color: rgba(11, 77, 187, 0.16);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.profil-figure::before {
+    top: 0.65rem;
+    left: 0.65rem;
+    border-left-width: 3px;
+    border-top-width: 3px;
+    border-radius: 12px 0 0 0;
+}
+
+.profil-figure::after {
+    bottom: 0.65rem;
+    right: 0.65rem;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-radius: 0 0 12px 0;
 }
 
 .profil-img {
     width: 100%;
     height: 420px;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 22px;
     box-shadow: 0 20px 40px rgba(14, 47, 118, 0.08);
     transform: scale(1.08);
-    /* Initial zoomed-in state */
     transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .animate-on-scroll.is-visible .profil-img {
     transform: scale(1);
-    /* Zoom out smoothly on reveal */
 }
 
 .profil-img-badge {
-    position: absolute;
-    bottom: -20px;
-    right: -20px;
-    background-color: var(--text-primary);
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-self: flex-start;
+    margin-top: -1.15rem;
+    margin-left: 0.9rem;
+    width: fit-content;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
     color: #fff;
-    padding: 1.2rem 1.8rem;
-    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    border-radius: 14px;
     text-align: center;
     box-shadow: var(--shadow-lg);
+    z-index: 2;
+}
+
+.profil-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.1rem;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(7, 42, 94, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(7, 42, 94, 0.05);
+    min-height: 92px;
+}
+
+.profil-caption strong {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-deep);
+}
+
+.profil-caption span {
+    font-size: 0.94rem;
+    color: var(--color-gray);
+    line-height: 1.6;
 }
 
 .profil-img-badge strong {
     display: block;
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 800;
-    color: var(--bg-accent);
+    color: #fff;
     line-height: 1;
 }
 
 .profil-img-badge span {
-    font-size: 0.75rem;
-    opacity: 0.8;
+    font-size: 0.78rem;
+    opacity: 0.95;
+}
+
+.profile-showcase-section {
+    margin: 1rem 0 3rem;
+}
+
+.showcase-compose {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.showcase-main-card,
+.showcase-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 100%);
+    border: 1px solid rgba(7, 42, 94, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 18px 45px rgba(7, 42, 94, 0.06);
+}
+
+.showcase-main-card {
+    padding: 2rem;
+}
+
+.showcase-main-card h3 {
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 1rem;
+    color: var(--color-deep);
+}
+
+.showcase-main-card p {
+    margin-bottom: 1.25rem;
+    color: var(--color-gray);
+}
+
+.showcase-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.stat-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(11, 77, 187, 0.08);
+    color: var(--color-primary);
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.showcase-side-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.showcase-card-image {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    padding: 0.9rem;
+}
+
+.showcase-card-image img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.showcase-card-quote {
+    padding: 1.35rem 1.4rem;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-sky) 100%);
+    color: #fff;
+}
+
+.showcase-card-quote p {
+    margin: 0;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.75;
 }
 
 /* Geografi Grid */
 .profil-geo-section {
     border-top: 1px solid rgba(14, 47, 118, 0.1);
     padding-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
 }
 
-.profil-geo-section h2 {
+.geo-intro-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.7rem 2rem;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(234,243,255,0.9));
+    border: 1px solid rgba(11, 77, 187, 0.1);
+    box-shadow: 0 18px 45px rgba(7, 42, 94, 0.06);
+}
+
+.geo-intro-copy {
+    max-width: 700px;
+}
+
+.geo-intro-copy h2 {
     font-family: var(--font-primary);
     font-size: clamp(2rem, 4vw, 3rem);
-    /* Strict H2 */
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    /* Judul ke grid: 1.5rem */
+    margin-bottom: 0.75rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
+}
+
+.geo-intro-copy p {
+    margin: 0;
+    color: var(--color-gray);
+    line-height: 1.8;
+}
+
+.geo-highlight-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    padding: 0.8rem 1.2rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 12px 28px rgba(11, 77, 187, 0.2);
 }
 
 .geo-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem;
-    /* Gap: 2.5rem */
+    gap: 1.5rem;
 }
 
 .geo-card {
-    background: #fff;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fbff 100%);
     padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
     text-align: left;
-    /* Wajib rata kiri */
-    border: 1px solid rgba(14, 47, 118, 0.05);
+    border: 1px solid rgba(14, 47, 118, 0.07);
     transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.geo-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(11, 77, 187, 0.04) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 .geo-card:hover {
     transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 35px rgba(14, 47, 118, 0.1);
-    border-color: rgba(14, 47, 118, 0.1);
+    box-shadow: 0 18px 38px rgba(14, 47, 118, 0.12);
+    border-color: rgba(14, 47, 118, 0.12);
 }
 
 .geo-icon {
     margin-bottom: 1rem;
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(11, 77, 187, 0.08);
+    color: var(--color-primary);
 }
 
 .geo-card h3 {
     font-family: var(--font-primary);
-    font-size: 1.5rem;
-    /* Strict H3 */
-    font-weight: 600;
-    margin-bottom: 1rem;
-    /* Judul ke teks: 1rem */
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
     line-height: 1.4;
-    color: var(--text-primary);
+    color: var(--color-deep);
 }
 
 .geo-card p {
+    position: relative;
     font-family: var(--font-primary);
-    font-size: 1.125rem;
-    /* p size */
-    color: var(--text-primary);
-    line-height: 1.7;
+    font-size: 1rem;
+    color: var(--color-gray);
+    line-height: 1.75;
     margin: 0;
 }
 
@@ -2029,12 +2343,44 @@ body {
    HALAMAN KULINER
    ============================================================ */
 .kuliner-item {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
-    /* Gap: 2.5rem */
     align-items: center;
     margin-bottom: 4rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(243,248,255,0.95));
+    border: 1px solid rgba(11, 77, 187, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 20px 45px rgba(7, 42, 94, 0.06);
+}
+
+.kuliner-item::before,
+.kuliner-item::after {
+    content: "";
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-color: rgba(11, 77, 187, 0.12);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.kuliner-item::before {
+    top: 1rem;
+    left: 1rem;
+    border-left-width: 3px;
+    border-top-width: 3px;
+    border-radius: 14px 0 0 0;
+}
+
+.kuliner-item::after {
+    bottom: 1rem;
+    right: 1rem;
+    border-right-width: 3px;
+    border-bottom-width: 3px;
+    border-radius: 0 0 14px 0;
 }
 
 .kuliner-item-reverse {
@@ -2049,74 +2395,133 @@ body {
     position: relative;
 }
 
+.kuliner-image-frame {
+    position: relative;
+    padding: 0.9rem;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #ffffff, #f3f8ff);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95);
+}
+
 .kuliner-img {
     width: 100%;
     height: 450px;
     object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 20px 40px rgba(14, 47, 118, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 16px 36px rgba(14, 47, 118, 0.12);
+}
+
+.kuliner-media-caption {
+    position: absolute;
+    left: 1.4rem;
+    right: 1.4rem;
+    bottom: 1.2rem;
+    padding: 0.7rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(7, 42, 94, 0.72);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    backdrop-filter: blur(8px);
 }
 
 .kuliner-badge {
     position: absolute;
     top: 1.5rem;
     left: 1.5rem;
-    background: var(--text-primary);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
     color: #fff;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
     padding: 6px 14px;
     border-radius: 30px;
+    box-shadow: 0 10px 24px rgba(11, 77, 187, 0.2);
 }
 
 .kuliner-badge-brown {
-    background: #5D4037;
+    background: linear-gradient(135deg, #6d4c41, #8d6e63);
+}
+
+.kuliner-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
 }
 
 .kuliner-text-col h2 {
     font-family: var(--font-primary);
     font-size: clamp(2rem, 4vw, 3rem);
-    /* Strict H2 */
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    /* Judul ke teks: 1.5rem */
+    margin-bottom: 0.25rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
-    color: var(--text-primary);
+    color: var(--color-deep);
+}
+
+.kuliner-text-col p {
+    margin-bottom: 0;
+    color: var(--color-gray);
+}
+
+.kuliner-detail-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.2rem;
+}
+
+.detail-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(11, 77, 187, 0.08);
+    color: var(--color-primary);
+    font-size: 0.88rem;
+    font-weight: 700;
 }
 
 .kuliner-produk-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
+    gap: 0.7rem;
+    margin-top: 0.25rem;
 }
 
 .produk-tag {
-    background: var(--color-accent-light);
+    background: linear-gradient(135deg, #ffffff, #f3f7ff);
     color: var(--text-primary);
-    padding: 6px 14px;
-    border-radius: 8px;
-    font-size: 0.85rem;
-    font-weight: 500;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    border: 1px solid rgba(11, 77, 187, 0.08);
+    box-shadow: 0 8px 18px rgba(7, 42, 94, 0.04);
 }
 
 .kopi-profil {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-    /* Gap: 2.5rem */
-    margin-top: 1.5rem;
-    background: var(--color-accent-light);
-    padding: 1.5rem;
-    border-radius: 12px;
+    gap: 1rem;
+    margin-top: 0.3rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(234,243,255,0.9));
+    padding: 1.25rem;
+    border-radius: 20px;
+    border: 1px solid rgba(11, 77, 187, 0.08);
+}
+
+.kopi-profil-item {
+    padding: 0.8rem;
+    background: rgba(255,255,255,0.8);
+    border-radius: 14px;
 }
 
 .kopi-profil-item strong {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--color-gray);
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -2139,16 +2544,17 @@ body {
 
 .btn-primary {
     display: inline-block;
-    background-color: var(--text-primary);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-sky));
     color: #fff;
-    padding: 0.75rem 2rem;
-    border-radius: 50px;
+    padding: 0.8rem 1.8rem;
+    border-radius: 999px;
     font-weight: 600;
     transition: all 0.3s ease;
+    box-shadow: 0 10px 24px rgba(11, 77, 187, 0.18);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-accent-dark);
+    background: linear-gradient(135deg, var(--color-sky), var(--color-primary));
     transform: translateY(-2px);
 }
 
@@ -2660,23 +3066,25 @@ body.home-page .animate-scale-up.is-visible {
     transform: scale(1);
 }
 
-/* --- Bento Card Staggered Entrance --- */
-body.home-page .bento-card {
+/* --- Eksplorasi Card Staggered Entrance --- */
+body.home-page .eks-card {
     opacity: 0;
-    transform: translateY(30px) scale(0.97);
+    transform: translateY(24px);
     transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-body.home-page .bento-card.is-visible {
+body.home-page .eks-card.is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
 }
 
-body.home-page .bento-card:nth-child(1) { transition-delay: 0s; }
-body.home-page .bento-card:nth-child(2) { transition-delay: 0.15s; }
-body.home-page .bento-card:nth-child(3) { transition-delay: 0.3s; }
+body.home-page .eks-card:nth-child(1) { transition-delay: 0s; }
+body.home-page .eks-card:nth-child(2) { transition-delay: 0.1s; }
+body.home-page .eks-card:nth-child(3) { transition-delay: 0.2s; }
+body.home-page .eks-card:nth-child(4) { transition-delay: 0.3s; }
+body.home-page .eks-card:nth-child(5) { transition-delay: 0.4s; }
+body.home-page .eks-card:nth-child(6) { transition-delay: 0.5s; }
 
 /* --- Impact Stat Cards Staggered Pop --- */
 body.home-page .impact-stat-card {
