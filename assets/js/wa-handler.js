@@ -1,6 +1,6 @@
 /**
  * WhatsApp Message Handler
- * Website Profil Desa Wisata "Nepal van Java"
+ * Website Profil Desa Wisata "Nepal Van Java"
  * 
  * Handles sending contact form messages and ticket bookings directly to 
  * the village administrator's WhatsApp number.
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Construct formatted WhatsApp message
             const waMessage = 
-                `*Pesan Pengunjung Nepal van Java*\n` +
+                `*Pesan Pengunjung Nepal Van Java*\n` +
                 `------------------------------------\n` +
                 `*Nama:* ${name}\n` +
                 `*Subjek:* ${subject}\n` +

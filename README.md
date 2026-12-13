@@ -1,4 +1,4 @@
-# Website Resmi Profil & Pariwisata "Nepal van Java" (Dusun Butuh)
+# Website Resmi Profil & Pariwisata "Nepal Van Java" (Dusun Butuh)
 
 Website Resmi Company Profile dan Pariwisata Dusun Butuh, Kaliangkrik, Magelang. Dibuat dengan antarmuka yang modern, responsif, dan performa tinggi menggunakan pendekatan **Vanilla Framework** yang diintegrasikan dengan **Vite.js** sebagai server pengembangan dan bundler aset.
 
@@ -93,4 +93,4 @@ Akses alamat localhost baru yang ditampilkan di browser untuk memverifikasi fung
 ---
 
 ## 🤝 Kontribusi & Hak Cipta
-Desain website ini dibuat dengan dedikasi penuh untuk mempromosikan wisata Dusun Butuh Kaliangkrik, Magelang. Hak Cipta &copy; 2026 Desa Wisata Nepal van Java.
+Desain website ini dibuat dengan dedikasi penuh untuk mempromosikan wisata Dusun Butuh Kaliangkrik, Magelang. Hak Cipta &copy; 2026 Desa Wisata Nepal Van Java.

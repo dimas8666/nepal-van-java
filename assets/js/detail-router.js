@@ -1,6 +1,6 @@
 /**
  * Destination Detail Router (detail-router.js)
- * Website Profil Desa Wisata "Nepal van Java"
+ * Website Profil Desa Wisata "Nepal Van Java"
  * 
  * Manages rendering spot details dynamically on detail-destinasi.html 
  * based on query parameter (?spot=slug).
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const spot = spotDatabase[spotSlug];
 
     // Render data to DOM elements
-    document.title = `${spot.title} - Detail Destinasi Nepal van Java`;
+    document.title = `${spot.title} - Detail Destinasi Nepal Van Java`;
     
     // Breadcrumb title
     const activeBreadcrumb = document.getElementById('active-breadcrumb');

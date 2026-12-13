@@ -1,7 +1,8 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "npx --yes vite build",
+  "installCommand": "npm install",
   "outputDirectory": "dist",
-  "framework": "vite",
+  "framework": null,
   "trailingSlash": false,
   "headers": [
     {

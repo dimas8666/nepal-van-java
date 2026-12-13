@@ -1,6 +1,8 @@
+import { renderEksplorasi } from './eksplorasi-renderer.js';
+
 /**
  * main.js — Global JavaScript
- * Website Profil Desa Wisata "Nepal van Java"
+ * Website Profil Desa Wisata "Nepal Van Java"
  *
  * Handles:
  * 1. Sticky Header Scroll Effect (padding-only, transparent stays transparent)
@@ -59,6 +61,18 @@ if (header) {
             header.classList.remove('header-scrolled');
             header.classList.remove('nav-adapt');
         }
+
+        // Karena header pakai position:fixed, dia bisa menutupi bagian
+        // atas footer saat halaman discroll sampai mentok bawah.
+        // Solusi: header otomatis memudar begitu mendekati footer.
+        const distanceFromBottom =
+            document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+
+        if (distanceFromBottom < 160) {
+            header.classList.add('header-hide-footer');
+        } else {
+            header.classList.remove('header-hide-footer');
+        }
     }, { passive: true });
 }
 
@@ -116,8 +130,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const drawerLogo = document.createElement('a');
         drawerLogo.className = 'drawer-logo';
         drawerLogo.href = '/';
-        drawerLogo.setAttribute('aria-label', 'Nepal van Java Homepage');
-        drawerLogo.innerHTML = '<span class="logo-accent">Nepal</span> van Java';
+        drawerLogo.setAttribute('aria-label', 'Nepal Van Java Homepage');
+        drawerLogo.innerHTML = '<span class="logo-accent">Nepal</span> Van Java';
         navMenu.insertBefore(drawerLogo, navMenu.children[1]);
 
         // --- Create drawer lang switcher ---
@@ -227,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Hero Section
             hero_tagline: 'Desa Wisata • Magelang, Jawa Tengah',
             hero_title: 'Surga Tersembunyi di Lereng Sumbing',
-            hero_subtitle: 'Merasakan kemegahan panorama gunung, lautan awan, dan pemukiman bertumpuk ikonik yang dijuluki "Nepal van Java".',
+            hero_subtitle: 'Merasakan kemegahan panorama gunung, lautan awan, dan pemukiman bertumpuk ikonik yang dijuluki "Nepal Van Java".',
             scroll_text: 'Scroll',
 
             // Sticky Story Section
@@ -261,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_title_links: 'Tautan Cepat',
             footer_title_contact: 'Kontak & Sosial',
             footer_address: 'Dusun Butuh, Kaliangkrik, Magelang, Jawa Tengah 56153',
-            footer_copyright: '© 2026 Desa Wisata Nepal van Java. Hak Cipta Dilindungi.',
+            footer_copyright: '© 2026 Desa Wisata Nepal Van Java. Hak Cipta Dilindungi.',
             footer_credits: 'Dusun Butuh Pariwisata & Pertanian',
         },
         en: {
@@ -277,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Hero Section
             hero_tagline: 'Tourism Village • Magelang, Central Java',
             hero_title: 'A Hidden Paradise on Sumbing\'s Slopes',
-            hero_subtitle: 'Experience the grandeur of mountain panoramas, seas of clouds, and iconic stacked settlements dubbed "Nepal van Java".',
+            hero_subtitle: 'Experience the grandeur of mountain panoramas, seas of clouds, and iconic stacked settlements dubbed "Nepal Van Java".',
             scroll_text: 'Scroll',
 
             // Sticky Story Section
@@ -311,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
             footer_title_links: 'Quick Links',
             footer_title_contact: 'Contact & Social',
             footer_address: 'Dusun Butuh, Kaliangkrik, Magelang, Central Java 56153',
-            footer_copyright: '© 2026 Nepal van Java Tourism Village. All Rights Reserved.',
+            footer_copyright: '© 2026 Nepal Van Java Tourism Village. All Rights Reserved.',
             footer_credits: 'Dusun Butuh Tourism & Agriculture',
         }
     };
@@ -385,6 +399,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Inisialisasi default (bahasa Indonesia)
     applyTranslation('id');
+
+    // Render Eksplorasi cards pada halaman Beranda
+    renderEksplorasi();
 
     /* ============================================================
        4. HERO PARALLAX SCROLL EFFECT

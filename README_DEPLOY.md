@@ -1,4 +1,4 @@
-# Deploy Guide — Nepal van Java
+# Deploy Guide — Nepal Van Java
 
 ## Menjalankan Lokal
 

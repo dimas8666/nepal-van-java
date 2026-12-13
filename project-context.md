@@ -1,7 +1,7 @@
-# Project Context: Website Profil Desa Wisata "Nepal van Java (Dusun Butuh)"
+# Project Context: Website Profil Desa Wisata "Nepal Van Java (Dusun Butuh)"
 
 ## 1. Ringkasan Proyek
-* **Nama Proyek:** Website Resmi Profil & Pariwisata Dusun Butuh, "Nepal van Java" Magelang.
+* **Nama Proyek:** Website Resmi Profil & Pariwisata Dusun Butuh, "Nepal Van Java" Magelang.
 * **Jenis Website:** Company Profile / Website Statis (Informatif & Promosi Pariwisata).
 * **Target Audiens:** Wisatawan domestik & internasional, investor lokal.
 * **Tujuan Utama:** Mempromosikan keindahan alam dan perumahan unik Dusun Butuh, produk pertanian sayuran lokal, serta menyediakan akses informasi kontak/pemesanan WhatsApp yang mudah.
@@ -45,7 +45,7 @@ AI harus mematuhi dan mengikuti struktur folder berikut:
     └── /images              <- Manajemen gambar/media (Gunakan foto Dusun Butuh/Sumbing)
 
 ## 4. Aturan Penulisan Kode & Desain (Design System)
-* **Kombinasi Unik:** Konten dan visual utama (gambar) harus menonjolkan panorama alam Nepal van Java. Namun, *estetika desain* (elemen UI, tipografi, warna dasar) menggunakan palet warna segar khas Mediterania (Santorini) yang dilampirkan pengguna.
+* **Kombinasi Unik:** Konten dan visual utama (gambar) harus menonjolkan panorama alam Nepal Van Java. Namun, *estetika desain* (elemen UI, tipografi, warna dasar) menggunakan palet warna segar khas Mediterania (Santorini) yang dilampirkan pengguna.
 * **Warna Tema (CSS Variables) - Wajib Masuk di `base.css`:**
   * `--bg-main: #F5FEFF;` -> Latar belakang bersih/langit.
   * `--bg-accent: #AAC0E1;` -> Overlay lembut/area sekunder.
